@@ -14,12 +14,20 @@ export function OracleScene() {
   const playing = playOverride ?? !reduceMotion
   return (
     <Stack component="figure" className="oracle-scene" spacing={1}>
-      <Artwork
-        width={960}
-        height={640}
-        alt={t('scene')}
-        src={artUrl(playing ? 'scene.gif' : 'scene-still.png')}
-      />
+      <div className="oracle-scene-art">
+        <Artwork
+          width={960}
+          height={640}
+          alt={t('scene')}
+          src={artUrl(playing ? 'scene.gif' : 'scene-still.png')}
+        />
+        {playing && (
+          <div className="candle-light" aria-hidden="true">
+            <span className="candle-glow candle-glow-left" />
+            <span className="candle-glow candle-glow-right" />
+          </div>
+        )}
+      </div>
       <Button
         size="small"
         startIcon={playing ? <PauseOutlined /> : <PlayArrowOutlined />}
