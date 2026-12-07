@@ -1,23 +1,11 @@
-import {
-  Box,
-  Button,
-  Container,
-  IconButton,
-  Stack,
-  Typography,
-  useColorScheme,
-} from '@mui/material'
-import DarkModeOutlined from '@mui/icons-material/DarkModeOutlined'
-import LightModeOutlined from '@mui/icons-material/LightModeOutlined'
-import { NavLink, Outlet } from 'react-router'
+import { Box, Container, Stack, Typography } from '@mui/material'
+import { Outlet } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { setLanguage } from '@/i18n/i18n'
+import { SiteHeader } from '@/components/site-header/SiteHeader'
 import '@/components/site-layout/site-layout.scss'
 
 export function SiteLayout() {
-  const { t, i18n } = useTranslation()
-  const { mode, systemMode, setMode } = useColorScheme()
-  const dark = (mode === 'system' ? systemMode : mode) === 'dark'
+  const { t } = useTranslation()
 
   return (
     <Stack className="site-shell">
@@ -31,50 +19,7 @@ export function SiteLayout() {
       >
         {t('skip')}
       </a>
-      <Box component="header" className="site-top">
-        <Container maxWidth="lg">
-          <Box className="site-header">
-            <Typography component="span" variant="h3">
-              Tsara Rosa dos Ventos
-            </Typography>
-            <Stack
-              component="nav"
-              aria-label={t('home')}
-              direction="row"
-              spacing={1}
-            >
-              <Button component={NavLink} end to="/">
-                {t('draw')}
-              </Button>
-              <Button component={NavLink} to="/study">
-                {t('study')}
-              </Button>
-            </Stack>
-            <Stack direction="row" spacing={0.5}>
-              <Button
-                onClick={() => void setLanguage('en')}
-                aria-pressed={i18n.language === 'en'}
-                lang="en"
-              >
-                English
-              </Button>
-              <Button
-                onClick={() => void setLanguage('pt-BR')}
-                aria-pressed={i18n.language === 'pt-BR'}
-                lang="pt-BR"
-              >
-                Português
-              </Button>
-              <IconButton
-                onClick={() => setMode(dark ? 'light' : 'dark')}
-                aria-label={t('theme')}
-              >
-                {dark ? <LightModeOutlined /> : <DarkModeOutlined />}
-              </IconButton>
-            </Stack>
-          </Box>
-        </Container>
-      </Box>
+      <SiteHeader />
       <Container
         component="main"
         id="main-content"
