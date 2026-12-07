@@ -2,3 +2,59 @@
   margin: 0;
   align-items: flex-start;
 }
+
+.oracle-scene-art {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--mui-shape-borderRadius);
+}
+
+.candle-light {
+  pointer-events: none;
+}
+
+.candle-glow {
+  position: absolute;
+  top: 47%;
+  width: 13%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    circle,
+    #ffe495d9 0%,
+    #ffac525e 27%,
+    transparent 70%
+  );
+  mix-blend-mode: screen;
+  animation: candle-flicker 2.4s steps(1, end) infinite;
+}
+
+.candle-glow-left {
+  left: 22.1%;
+}
+
+.candle-glow-right {
+  left: 77.7%;
+  animation-duration: 3s;
+  animation-delay: -0.9s;
+}
+
+@keyframes candle-flicker {
+  0%,
+  54%,
+  80%,
+  100% {
+    opacity: 0.26;
+  }
+  17%,
+  64%,
+  92% {
+    opacity: 0.8;
+  }
+  33%,
+  72% {
+    opacity: 0.52;
+  }
+}
