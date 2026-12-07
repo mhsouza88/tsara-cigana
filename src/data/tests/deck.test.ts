@@ -3,21 +3,23 @@ import { describe, expect, it } from 'vitest'
 import { deck, drawCards, getReading, groups } from '@/data/deck'
 
 describe('tarot catalog', () => {
-  it('has 78 unique cards with names and readings in both languages', () => {
+  it('has 78 unique cards with distinct artwork and readings in both languages', () => {
     expect(new Set(deck.map((card) => card.id)).size).toBe(78)
     for (const group of groups)
       expect(deck.filter((card) => card.group === group)).toHaveLength(
         group === 'major' ? 22 : 14,
       )
+    expect(new Set(deck.map((card) => card.image)).size).toBe(78)
     for (const card of deck) {
       for (const language of ['en', 'pt-BR'] as const) {
         expect(card.names[language]).toBeTruthy()
         expect(getReading(card, language).summary).toBeTruthy()
       }
-      if (card.image)
-        expect(existsSync(`public/art/${card.image.split('/').at(-1)}`)).toBe(
-          true,
-        )
+      expect(card.image, card.id).toBeTruthy()
+      expect(
+        existsSync(`public/art/${card.image?.split('/').at(-1)}`),
+        card.id,
+      ).toBe(true)
     }
   })
 

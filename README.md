@@ -27,4 +27,4 @@ npm run build
 
 The site is statically deployable. Client routes use hash navigation for GitHub Pages. The catalog is local, and the artwork is served from optimized files. The HTTP client is reserved for future remote data, with Axios restricted to `src/services/api.ts`.
 
-This prototype includes the complete catalog, a short English reading per card, and draft Portuguese readings. Some cards use the deck back until their approved illustrations are integrated. Expanded study notes and English topic readings are planned for a later content pass.
+This prototype includes the complete catalog, a short English reading per card, and draft Portuguese readings. All 78 cards include their approved illustrations as optimized WebP assets. Expanded study notes and English topic readings are planned for a later content pass.
