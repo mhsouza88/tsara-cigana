@@ -1,0 +1,22 @@
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 44px;
+  border-radius: var(--mui-shape-borderRadius);
+}
+
+.brand-logo .artwork {
+  display: block;
+  width: 100%;
+  max-width: clamp(7rem, 24vw, 11rem);
+  height: auto;
+}
+
+.brand-logo-header {
+  flex: 1;
+}
+
+.brand-logo-footer .artwork {
+  max-width: 8rem;
+}

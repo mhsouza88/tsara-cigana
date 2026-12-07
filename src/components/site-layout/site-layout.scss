@@ -30,3 +30,8 @@
   padding-block: calc(var(--mui-spacing) * 2);
   border-top: 1px solid var(--mui-palette-divider);
 }
+
+.site-footer-content {
+  align-items: flex-start;
+  justify-content: space-between;
+}

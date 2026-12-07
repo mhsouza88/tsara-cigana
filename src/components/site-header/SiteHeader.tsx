@@ -7,7 +7,6 @@ import {
   MenuItem,
   Stack,
   Toolbar,
-  Typography,
   useColorScheme,
   useMediaQuery,
 } from '@mui/material'
@@ -18,6 +17,7 @@ import MenuOutlined from '@mui/icons-material/MenuOutlined'
 import { useState } from 'react'
 import { NavLink } from 'react-router'
 import { useTranslation } from 'react-i18next'
+import { BrandLogo } from '@/components/brand-logo/BrandLogo'
 import { LanguageButtons } from '@/components/site-header/LanguageButtons'
 import '@/components/site-header/site-header.scss'
 
@@ -82,14 +82,7 @@ export function SiteHeader() {
               </Menu>
             </>
           )}
-          <Typography
-            component={NavLink}
-            to="/"
-            variant="h3"
-            className="site-brand"
-          >
-            Tsara Rosa dos Ventos
-          </Typography>
+          <BrandLogo placement="header" />
           {desktop && (
             <Stack
               component="nav"
