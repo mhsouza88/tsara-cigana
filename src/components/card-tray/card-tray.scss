@@ -1,0 +1,41 @@
+.card-tray {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--mui-spacing);
+}
+
+.card-tray .draw-card {
+  aspect-ratio: 2 / 3;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--mui-palette-text-primary);
+  border: 1px solid var(--mui-palette-divider);
+  border-radius: var(--mui-shape-borderRadius);
+  transition: transform 160ms ease;
+}
+
+.card-tray .draw-card:not(:disabled):is(:hover, :focus-visible) {
+  transform: translateY(calc(var(--mui-spacing) * -0.5));
+}
+
+.card-tray .revealed-card {
+  animation: reveal-card 300ms ease-out;
+}
+
+@keyframes reveal-card {
+  from {
+    transform: scaleX(0.15);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-tray .draw-card {
+    animation: none;
+    transition: none;
+  }
+}
