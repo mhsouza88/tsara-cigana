@@ -6,15 +6,6 @@
   gap: calc(var(--mui-spacing) * 0.5);
 }
 
-.site-toolbar .site-brand {
-  flex: 1;
-  min-width: 0;
-  color: inherit;
-  font-size: clamp(1rem, 3.5vw, 1.35rem);
-  line-height: 1.2;
-  text-decoration: none;
-}
-
 .site-nav-link[aria-current='page'] {
   text-decoration: underline;
   text-underline-offset: 0.3em;

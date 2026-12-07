@@ -1,6 +1,7 @@
 import { Box, Container, Stack, Typography } from '@mui/material'
 import { Outlet } from 'react-router'
 import { useTranslation } from 'react-i18next'
+import { BrandLogo } from '@/components/brand-logo/BrandLogo'
 import { SiteHeader } from '@/components/site-header/SiteHeader'
 import '@/components/site-layout/site-layout.scss'
 
@@ -31,9 +32,16 @@ export function SiteLayout() {
       </Container>
       <Box component="footer" className="site-footer">
         <Container maxWidth="lg">
-          <Typography variant="body2" color="text.secondary">
-            {t('footer')} · @mhsouza88
-          </Typography>
+          <Stack
+            spacing={1}
+            direction={{ xs: 'column', sm: 'row' }}
+            className="site-footer-content"
+          >
+            <BrandLogo placement="footer" />
+            <Typography variant="body2" color="text.secondary">
+              {t('footer')} · @mhsouza88
+            </Typography>
+          </Stack>
         </Container>
       </Box>
     </Stack>
