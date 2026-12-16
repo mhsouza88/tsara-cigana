@@ -5,6 +5,9 @@ Draw a tarot card, look closely at the artwork, and explore what it means. Tsara
 <p align="center">
   <a href="https://github.com/mhsouza88/tsara-cigana/actions/workflows/verify.yml"><img alt="Build and tests on develop" src="https://github.com/mhsouza88/tsara-cigana/actions/workflows/verify.yml/badge.svg?branch=develop&amp;event=push" /></a>
   <a href="https://github.com/mhsouza88/tsara-cigana/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/mhsouza88/tsara-cigana?label=release&amp;color=8b436b" /></a>
+  <img alt="React" src="https://img.shields.io/badge/React-20232a?logo=react&amp;logoColor=61dafb" />
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178c6?logo=typescript&amp;logoColor=white" />
+  <a href="https://mhsouza88.github.io/tsara-cigana/"><img alt="GitHub Pages" src="https://img.shields.io/badge/GitHub_Pages-252238?logo=githubpages&amp;logoColor=white" /></a>
 </p>
 
 <p align="center">
@@ -76,11 +79,14 @@ Open the local URL printed by Vite. The app uses the `/tsara-cigana/` base path.
 | `npm run lint`               | Checks TypeScript and React code            |
 | `npm run architecture:check` | Checks import paths and boundaries          |
 | `npm test`                   | Runs the test suite                         |
+| `npm run test:coverage`      | Runs tests and reports code coverage        |
 | `npm run build`              | Checks types and builds the site in `dist/` |
 | `npm run preview`            | Serves the latest production build locally  |
 | `npm run format`             | Formats the project with Prettier           |
 
-Tests cover the 78 illustrations, bilingual readings, language preferences, card draws, study filters and error handling.
+Open `coverage/index.html` after running `npm run test:coverage` to see which lines and branches the tests exercise.
+
+Tests cover reduced motion during shuffling, the 78 illustrations, bilingual readings, language preferences, card draws, study filters and error handling.
 
 ## 📦 Deployment
 

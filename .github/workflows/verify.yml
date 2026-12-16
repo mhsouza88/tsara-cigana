@@ -16,7 +16,7 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run architecture:check
-      - run: npm test
+      - run: npm run test:coverage
       - run: npm run build
       - name: Upload the Pages artifact
         if: github.event_name == 'push' && vars.PAGES_DEPLOY_ENABLED == 'true'
