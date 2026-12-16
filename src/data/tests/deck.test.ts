@@ -17,7 +17,7 @@ describe('tarot catalog', () => {
       }
       expect(card.image, card.id).toBeTruthy()
       expect(
-        existsSync(`public/art/${card.image?.split('/').at(-1)}`),
+        existsSync(`public/art/${card.image.split('/').at(-1)}`),
         card.id,
       ).toBe(true)
     }

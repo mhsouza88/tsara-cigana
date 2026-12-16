@@ -66,14 +66,10 @@ export function CardTray({
             }
           >
             {priority && <span className="number">{index + 1}</span>}
-            {revealed && !card.image ? (
-              card.names[language]
-            ) : (
-              <Artwork
-                src={revealed ? card.image! : artUrl('card-back.webp')}
-                alt=""
-              />
-            )}
+            <Artwork
+              src={revealed ? card.image : artUrl('card-back.webp')}
+              alt=""
+            />
           </ButtonBase>
         )
       })}

@@ -1,5 +1,4 @@
 import englishReadings from '@/data/readings.en.json'
-import artIndex from '@/data/art-index.json'
 import portugueseReadings from '@/data/readings.pt.json'
 import type { Language } from '@/i18n/i18n'
 
@@ -41,7 +40,7 @@ export type Card = {
   id: string
   group: (typeof groups)[number]
   names: Record<Language, string>
-  image?: string
+  image: string
   index: number
 }
 
@@ -63,7 +62,7 @@ export const deck: Card[] = [
   group,
   names: { en, 'pt-BR': pt.replace('Pajem', 'Valete') },
   index,
-  image: artIndex.includes(slug(pt)) ? artUrl(`${slug(pt)}.webp`) : undefined,
+  image: artUrl(`${slug(pt)}.webp`),
 }))
 
 export function getReading(card: Card, language: Language) {

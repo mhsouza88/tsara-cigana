@@ -21,11 +21,13 @@ export function NotFoundPage() {
         />
       </Stack>
       <Stack sx={styles.message} spacing={2}>
-        <Typography variant="h3" color="primary">
+        <Typography component="span" variant="h3" color="primary">
           404
         </Typography>
-        <Typography variant="h1">{t('missing')}</Typography>
-        <Typography>{t('missingText')}</Typography>
+        <Typography variant="h1" align="center">
+          {t('missing')}
+        </Typography>
+        <Typography align="center">{t('missingText')}</Typography>
         <Button component={Link} to="/" variant="contained">
           {t('home')}
         </Button>
@@ -36,6 +38,6 @@ export function NotFoundPage() {
 
 const styles = {
   layout: { alignItems: 'center', justifyContent: 'center' },
-  picture: { maxWidth: 540 },
-  message: { alignItems: 'center' },
+  picture: { maxWidth: 540, minWidth: 0 },
+  message: { alignItems: 'center', minWidth: 0, maxWidth: '100%' },
 } as const

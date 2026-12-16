@@ -3,11 +3,9 @@ import { Artwork } from '@/components/artwork/Artwork'
 import { artUrl } from '@/data/deck'
 import '@/components/brand-logo/brand-logo.scss'
 
-type Props = { placement: 'header' | 'footer' }
-
-export function BrandLogo({ placement }: Props) {
+export function BrandLogo() {
   return (
-    <Link to="/" className={`brand-logo brand-logo-${placement}`}>
+    <Link to="/" className="brand-logo">
       <Artwork
         src={artUrl('tsara-logo.webp')}
         width={520}
