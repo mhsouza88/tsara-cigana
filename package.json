@@ -5,6 +5,7 @@
   "scripts": {
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
@@ -25,6 +26,7 @@
     "react-router": "8.5.3"
   },
   "devDependencies": {
+    "@playwright/test": "1.66.0",
     "@testing-library/react": "16.3.3",
     "@types/node": "26.6.11",
     "@types/react": "19.3.3",

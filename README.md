@@ -46,7 +46,7 @@ The first visit starts in English. Choose **Português** in the header to switch
 | Interface                | React 19, TypeScript, Material UI 9, Material Icons, SCSS |
 | Navigation and languages | React Router, i18next, react-i18next                      |
 | Build and audio          | Vite, Web Audio API                                       |
-| Tests                    | Vitest, React Testing Library, jsdom                      |
+| Tests                    | Vitest, React Testing Library, jsdom, Playwright          |
 | Code quality             | ESLint, typescript-eslint, React Hooks plugin, Prettier   |
 | CI and hosting           | GitHub Actions, GitHub Pages                              |
 
@@ -94,6 +94,7 @@ flowchart TD
 | `npm run architecture:check` | Checks import paths and boundaries          |
 | `npm test`                   | Runs the test suite                         |
 | `npm run test:coverage`      | Runs tests and reports code coverage        |
+| `npm run test:e2e`           | Tests the production build in Chromium      |
 | `npm run build`              | Checks types and builds the site in `dist/` |
 | `npm run preview`            | Serves the latest production build locally  |
 | `npm run format`             | Formats the project with Prettier           |
@@ -102,9 +103,23 @@ Open `coverage/index.html` after running `npm run test:coverage` to see which li
 
 The coverage badge shows line coverage from the last successful Pages deployment. Tests cover card draws, study filters, language changes, reduced motion and audio failures.
 
+### Browser tests
+
+Run these commands after `npm ci`. Rebuild after changing the app so Playwright tests the latest code.
+
+```sh
+npx playwright install --only-shell chromium
+npm run build
+npm run test:e2e
+```
+
+Playwright starts a local preview on port 4173. It runs each scenario in Chromium on a desktop viewport and an emulated Pixel 7. The tests cover both reading modes, search, saved languages, shared links and recovery from missing images or cards.
+
+If a browser test fails in CI, download the trace from the workflow run within seven days. Open it locally with `npx playwright show-trace path/to/trace.zip`.
+
 ## 📦 Deployment
 
-Open pull requests against `develop`, the default branch. GitHub Actions runs lint, architecture checks, tests and the production build. After a merge, the workflow publishes the build to GitHub Pages when `PAGES_DEPLOY_ENABLED` is set to `true`.
+Open pull requests against `develop`, the default branch. GitHub Actions checks lint, architecture and unit test coverage, then builds the app and runs browser tests before deployment. After a merge, the workflow publishes the build to GitHub Pages when `PAGES_DEPLOY_ENABLED` is set to `true`.
 
 Dependabot checks npm packages and GitHub Actions every other Monday at 9 a.m. São Paulo time. It groups minor and patch updates by ecosystem and proposes major updates separately. Review and merge these pull requests manually.
 
