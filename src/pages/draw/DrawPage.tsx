@@ -8,11 +8,11 @@ import {
   DialogTitle,
   DialogContent,
   DialogActions,
-  useMediaQuery,
 } from '@mui/material'
 import Shuffle from '@mui/icons-material/Shuffle'
 import Sun from '@mui/icons-material/WbSunnyOutlined'
 import { useState, useEffect, useRef } from 'react'
+import type { EffectsState } from '@/components/effects/Effects'
 import { useOutletContext } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { OracleScene } from '@/components/oracle-scene/OracleScene'
@@ -55,7 +55,7 @@ function Guide() {
 }
 export function DrawPage() {
   const { t, i18n } = useTranslation()
-  const sound = useOutletContext<() => void>()
+  const { reduced, onShuffle } = useOutletContext<EffectsState>()
   const [mode, setMode] = useState<'free' | 'priority'>('free')
   const [hands, setHands] = useState(() => ({ free: deal(), priority: deal() }))
   const [round, setRound] = useState(0)
@@ -64,7 +64,6 @@ export function DrawPage() {
   const [reading, setReading] = useState<{ card: Card; day?: Date }>()
   const [turning, setTurning] = useState(false)
   const timer = useRef<number>(0)
-  const reduced = useMediaQuery('(prefers-reduced-motion: reduce)')
   const priority = mode === 'priority'
   const hand = hands[mode]
   const busy = ready !== round || turning
@@ -90,7 +89,7 @@ export function DrawPage() {
     }, 410)
   }
   function shuffle() {
-    sound()
+    onShuffle()
     setHands({ ...hands, [mode]: deal() })
     setRound(round + 1)
   }
@@ -114,7 +113,7 @@ export function DrawPage() {
         sx={styles.scene}
         className={priority ? 'compact-scene' : undefined}
       >
-        <OracleScene onReady={() => setLoading(false)} />
+        <OracleScene reduced={reduced} onReady={() => setLoading(false)} />
       </Stack>
       <Stack
         sx={styles.panel}
@@ -152,6 +151,7 @@ export function DrawPage() {
           </Stack>
         ) : (
           <CardTray
+            reduced={reduced}
             {...hand}
             priority={priority}
             shuffling={ready !== round}

@@ -13,6 +13,7 @@ type Props = {
   round: number
   selected: Card[]
   priority: boolean
+  reduced: boolean
   shuffling: boolean
   onSelect: (card: Card) => void
   onReady: (round: number) => void
@@ -24,6 +25,7 @@ export function CardTray({
   selected,
   priority,
   shuffling,
+  reduced,
   onSelect,
   onReady,
 }: Props) {
@@ -32,18 +34,23 @@ export function CardTray({
   const language = i18n.language as Language
 
   useLayoutEffect(() => {
-    let active = true
+    if (!shuffling) return
+    if (reduced) {
+      onReady(round)
+      return
+    }
+    const controller = new AbortController()
     const frame = requestAnimationFrame(() => {
       if (tray.current)
-        void animateShuffle(tray.current).finally(() => {
-          if (active) onReady(round)
+        void animateShuffle(tray.current, controller.signal).finally(() => {
+          if (!controller.signal.aborted) onReady(round)
         })
     })
     return () => {
-      active = false
+      controller.abort()
       cancelAnimationFrame(frame)
     }
-  }, [round, onReady])
+  }, [round, onReady, reduced, shuffling])
 
   return (
     <div

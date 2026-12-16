@@ -33,7 +33,7 @@ export function SiteLayout() {
         maxWidth={false}
         className="site-content"
       >
-        <Outlet context={effects.onShuffle} />
+        <Outlet context={effects} />
       </Container>
       <SiteFooter effects={effects} />
     </Stack>

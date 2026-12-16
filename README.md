@@ -29,7 +29,7 @@ The app runs in your browser. You do not need an account, an API key or a backen
 - **My priorities** — Reveal five cards in a spread. Each position gives you a different question to consider.
 - **Card of the day** — Return to the same card until the next day in your local time, if browser storage is available.
 - **Study** — Search by name or keyword. Narrow the results by arcana, suit or court rank. Each entry includes a summary, keywords and notes on love, career and finances.
-- **Effects** — Turn on music, shuffle sounds or a star cursor on desktop. Music starts off.
+- **Effects** — Animations and shuffle sound start on. Tsara respects reduced motion settings. Background music and the desktop star cursor start off.
 
 ## 🧭 Try it out
 

@@ -1,7 +1,6 @@
-export async function animateShuffle(tray: HTMLElement) {
-  const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+export async function animateShuffle(tray: HTMLElement, signal: AbortSignal) {
   const cards = Array.from(tray.querySelectorAll('button'))
-  if (motion.matches || typeof cards[0]?.animate !== 'function') return
+  if (signal.aborted || typeof cards[0]?.animate !== 'function') return
 
   const animations = cards.map((card, index) => {
     const center = tray.clientWidth / 2 - card.offsetLeft - card.offsetWidth / 2
@@ -31,10 +30,10 @@ export async function animateShuffle(tray: HTMLElement) {
     )
   })
   const cancel = () => animations.forEach((animation) => animation.cancel())
-  motion.addEventListener('change', cancel, { once: true })
+  signal.addEventListener('abort', cancel, { once: true })
   try {
     await Promise.allSettled(animations.map((animation) => animation.finished))
   } finally {
-    motion.removeEventListener('change', cancel)
+    signal.removeEventListener('abort', cancel)
   }
 }

@@ -55,7 +55,7 @@
       auto;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
+body:not(.reduced-motion) {
   .site-content > *,
   .MuiDialogContent-root {
     animation: appear 0.23s ease-out;

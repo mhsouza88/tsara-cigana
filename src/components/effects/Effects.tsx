@@ -5,31 +5,42 @@ import {
   useMediaQuery,
   Alert,
 } from '@mui/material'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useLayoutEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { playMusic, stopMusic, rustle } from '@/components/effects/audio'
 
-function preference(key: string) {
+function preference(key: string, fallback = false) {
   try {
-    return localStorage.getItem(key) === 'true'
+    const value = localStorage.getItem(key)
+    return value === null ? fallback : value === 'true'
   } catch {
-    return false
+    return fallback
   }
 }
 export function useEffects() {
-  const [sound, setSound] = useState(() => preference('tsara.sound'))
+  const [sound, setSound] = useState(() => preference('tsara.sound', true))
   const [cursor, setCursor] = useState(() => preference('tsara.star'))
+  const systemReduced = useMediaQuery('(prefers-reduced-motion: reduce)')
+  const [reduceMotion, setReduceMotion] = useState(() =>
+    preference('tsara.reduceMotion'),
+  )
+  const reduced = systemReduced || reduceMotion
+  useLayoutEffect(() => {
+    document.body.classList.toggle('reduced-motion', reduced)
+    return () => document.body.classList.remove('reduced-motion')
+  }, [reduced])
   const [music, setMusic] = useState(false)
   const [error, setError] = useState(false)
   useEffect(() => {
     document.body.classList.toggle('starry', cursor)
     try {
+      localStorage.setItem('tsara.reduceMotion', String(reduceMotion))
       localStorage.setItem('tsara.star', String(cursor))
       localStorage.setItem('tsara.sound', String(sound))
     } catch {
       /* Session only */
     }
-  }, [cursor, sound])
+  }, [cursor, sound, reduceMotion])
   useEffect(() => {
     const reset = () => {
       stopMusic()
@@ -57,6 +68,9 @@ export function useEffects() {
   return {
     sound,
     setSound,
+    reduced,
+    systemReduced,
+    setReduceMotion,
     cursor,
     setCursor,
     music,
@@ -83,6 +97,17 @@ export function Effects({ state }: { state: EffectsState }) {
           <Switch
             checked={state.sound}
             onChange={(_, value) => state.setSound(value)}
+          />
+        }
+      />
+      <FormControlLabel
+        labelPlacement="start"
+        label={t(state.systemReduced ? 'systemMotion' : 'reduceMotion')}
+        control={
+          <Switch
+            checked={state.reduced}
+            disabled={state.systemReduced}
+            onChange={(_, value) => state.setReduceMotion(value)}
           />
         }
       />

@@ -1,11 +1,12 @@
-import { Stack, Typography, Button, useMediaQuery } from '@mui/material'
-import { Link } from 'react-router'
+import { Stack, Typography, Button } from '@mui/material'
+import { Link, useOutletContext } from 'react-router'
+import type { EffectsState } from '@/components/effects/Effects'
 import { useTranslation } from 'react-i18next'
 import { Artwork } from '@/components/artwork/Artwork'
 import { artUrl } from '@/data/deck'
 export function NotFoundPage() {
   const { t } = useTranslation()
-  const reduced = useMediaQuery('(prefers-reduced-motion: reduce)')
+  const { reduced } = useOutletContext<EffectsState>()
   return (
     <Stack
       sx={styles.layout}
