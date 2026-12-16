@@ -1,8 +1,49 @@
-.study-grid {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.site-content:has(.catalog) {
+  align-items: start;
 }
-.study-tile {
-  padding: var(--mui-spacing);
+.catalog {
+  max-width: 1150px;
+  width: 100%;
+  margin: auto;
+  align-self: start;
+}
+.catalog .MuiChip-root {
+  min-height: 36px;
+}
+.filters {
+  align-items: flex-start;
+}
+@media (min-width: 801px) {
+  .filters {
+    width: 30%;
+    max-width: 320px;
+  }
+}
+.result-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: var(--mui-spacing);
+}
+.result-list button {
+  justify-content: start;
+  text-align: left;
+  gap: calc(2 * var(--mui-spacing));
+  min-height: 50px;
+  color: var(--mui-palette-text-primary);
+  background: var(--mui-palette-background-paper);
+  border: 1px solid var(--mui-palette-divider);
+  border-radius: calc(0.7 * var(--mui-shape-borderRadius));
+  span:first-child {
+    color: var(--mui-palette-primary-main);
+  }
+  span:nth-child(2) {
+    margin-left: auto;
+  }
+  &:hover {
+    background: var(--mui-palette-secondary-main);
+  }
+}
+.empty .artwork {
+  width: 8rem;
+  image-rendering: pixelated;
 }

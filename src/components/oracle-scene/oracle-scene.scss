@@ -58,3 +58,9 @@
     opacity: 0.52;
   }
 }
+.oracle-scene {
+  border: 1px solid var(--mui-palette-primary-main);
+  padding: calc(0.65 * var(--mui-spacing));
+  border-radius: calc(1.3 * var(--mui-shape-borderRadius));
+  box-shadow: var(--mui-shadows-12);
+}

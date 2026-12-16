@@ -1,4 +1,4 @@
-import { Box, Stack, Typography } from '@mui/material'
+import { Box, Chip, Stack, Typography } from '@mui/material'
 import { useTranslation } from 'react-i18next'
 import { getReading } from '@/data/deck'
 import type { Card } from '@/data/deck'
@@ -12,12 +12,12 @@ export function CardReading({ card }: { card: Card }) {
 
   return (
     <Stack spacing={2}>
+      <Stack sx={styles.keywords} direction="row">
+        {reading.keywords.split(', ').map((word) => (
+          <Chip label={word} key={word} />
+        ))}
+      </Stack>
       <Typography>{reading.summary}</Typography>
-      {reading.keywords && (
-        <Typography color="text.secondary">
-          {t('keywords')} · {reading.keywords}
-        </Typography>
-      )}
       {reading.love && (
         <Stack component="dl" spacing={1} className="reading-topics">
           {topics.map((topic) => (
@@ -33,3 +33,5 @@ export function CardReading({ card }: { card: Card }) {
     </Stack>
   )
 }
+
+const styles = { keywords: { flexWrap: 'wrap', gap: 1 } } as const

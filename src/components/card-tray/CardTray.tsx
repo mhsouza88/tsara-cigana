@@ -11,7 +11,8 @@ import '@/components/card-tray/card-tray.scss'
 type Props = {
   cards: Card[]
   round: number
-  selected?: Card
+  selected: Card[]
+  priority: boolean
   shuffling: boolean
   onSelect: (card: Card) => void
   onReady: (round: number) => void
@@ -21,6 +22,7 @@ export function CardTray({
   cards,
   round,
   selected,
+  priority,
   shuffling,
   onSelect,
   onReady,
@@ -44,14 +46,18 @@ export function CardTray({
   }, [round, onReady])
 
   return (
-    <div className="card-tray" ref={tray} aria-busy={shuffling}>
+    <div
+      className={priority ? 'card-tray spread' : 'card-tray fan'}
+      ref={tray}
+      aria-busy={shuffling}
+    >
       {cards.map((card, index) => {
-        const revealed = selected?.id === card.id
+        const revealed = selected.includes(card)
         return (
           <ButtonBase
             className={revealed ? 'draw-card revealed-card' : 'draw-card'}
-            key={card.id}
-            disabled={shuffling || !!selected}
+            key={round + card.id}
+            disabled={shuffling}
             onClick={() => onSelect(card)}
             aria-label={
               revealed
@@ -59,6 +65,7 @@ export function CardTray({
                 : t('reveal', { number: index + 1 })
             }
           >
+            {priority && <span className="number">{index + 1}</span>}
             {revealed && !card.image ? (
               card.names[language]
             ) : (

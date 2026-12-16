@@ -8,7 +8,7 @@ import '@/i18n/i18n'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <ThemeProvider theme={theme} defaultMode="system">
+    <ThemeProvider theme={theme}>
       <CssBaseline />
       <HashRouter>
         <App />

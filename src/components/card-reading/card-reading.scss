@@ -2,3 +2,9 @@
 .reading-topics dd {
   margin: 0;
 }
+.reading-topics dt {
+  color: var(--mui-palette-primary-main);
+}
+.reading-topics dd {
+  color: var(--mui-palette-text-secondary);
+}
