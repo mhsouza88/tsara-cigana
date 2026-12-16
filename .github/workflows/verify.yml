@@ -18,6 +18,8 @@ jobs:
       - run: npm run architecture:check
       - run: npm run test:coverage
       - run: npm run build
+      - name: Generate line coverage badge
+        run: node scripts/coverage-badge.mjs
       - name: Upload the Pages artifact
         if: github.event_name == 'push' && vars.PAGES_DEPLOY_ENABLED == 'true'
         uses: actions/upload-pages-artifact@v4

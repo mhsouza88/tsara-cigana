@@ -4,6 +4,7 @@ Draw a tarot card, look closely at the artwork, and explore what it means. Tsara
 
 <p align="center">
   <a href="https://github.com/mhsouza88/tsara-cigana/actions/workflows/verify.yml"><img alt="Build and tests on develop" src="https://github.com/mhsouza88/tsara-cigana/actions/workflows/verify.yml/badge.svg?branch=develop&amp;event=push" /></a>
+  <a href="https://github.com/mhsouza88/tsara-cigana/actions/workflows/verify.yml"><img alt="Line coverage on the latest successful deployment" src="https://mhsouza88.github.io/tsara-cigana/coverage.svg" /></a>
   <a href="https://github.com/mhsouza88/tsara-cigana/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/mhsouza88/tsara-cigana?label=release&amp;color=8b436b" /></a>
   <img alt="React" src="https://img.shields.io/badge/React-20232a?logo=react&amp;logoColor=61dafb" />
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178c6?logo=typescript&amp;logoColor=white" />
@@ -13,6 +14,8 @@ Draw a tarot card, look closely at the artwork, and explore what it means. Tsara
 <p align="center">
   <a href="https://mhsouza88.github.io/tsara-cigana/"><strong>Try the app</strong></a>
 </p>
+
+[![Aurora and the five-card draw on desktop, alongside The Star and its meaning on mobile](docs/preview.jpg)](https://mhsouza88.github.io/tsara-cigana/)
 
 ## 🌙 About the project
 
@@ -60,13 +63,28 @@ npm run dev
 
 Open the local URL printed by Vite. The app uses the `/tsara-cigana/` base path.
 
-## 🧩 How it works
+## 🏗️ Architecture
 
-- **Local data** — `src/data/deck.ts` defines the card order and IDs. The English and Portuguese reading files follow that order. Images live in `public/art/`.
-- **Translations** — `src/i18n/` holds the interface text. Switching languages keeps the cards on the table.
-- **Routing** — Hash routes let you share a study entry and refresh it on GitHub Pages.
-- **Design** — `src/theme/` holds shared Material UI styles. Components and pages keep their own SCSS and tests nearby.
-- **Accessibility** — Keyboard users can skip to the main content and navigate readings. The main scene and card animations respect reduced motion preferences.
+Drawing a card and finding it in the study guide both open the same reading. The card keeps its ID when you switch languages.
+
+```mermaid
+flowchart TD
+  Router[React Router] --> Draw[Draw a card]
+  Router --> Study[Search the deck]
+  Deck[78 cards] --> Draw
+  Deck --> Study
+  Draw --> Dialog[Reading dialog]
+  Study --> Dialog
+  Data[English and Portuguese readings] --> Dialog
+```
+
+## 🧩 Technical decisions
+
+- **Browser only** — The deck is small and the readings are fixed, so the app can run on GitHub Pages without a server. Browser storage keeps the daily card and preferences on each device.
+- **Local content** — [The deck](src/data/deck.ts) sets the card order. The two JSON files in [src/data](src/data/) use that same order. The app loads the [artwork](public/art/) separately so it can show a list of names without downloading all 78 illustrations.
+- **Languages** — i18next handles [interface text](src/i18n/). The reading dialog uses the selected language and card index to show the right text without drawing again.
+- **Shareable links** — Hash routes keep the page path after the `#`. This lets GitHub Pages open a shared card directly, even after a refresh.
+- **Accessibility** — A skip link takes keyboard users to the main content. Arrow keys move between study results in the dialog. The scene and shuffle respect reduced motion preferences.
 
 ## 🧪 Check your changes
 
@@ -82,7 +100,7 @@ Open the local URL printed by Vite. The app uses the `/tsara-cigana/` base path.
 
 Open `coverage/index.html` after running `npm run test:coverage` to see which lines and branches the tests exercise. CI requires at least 85% coverage for lines, branches, functions and statements.
 
-Tests cover reduced motion during shuffling, the 78 illustrations, bilingual readings, language preferences, card draws, study filters and error handling.
+The coverage badge shows line coverage from the last successful Pages deployment. Tests cover card draws, study filters, language changes, reduced motion and audio failures.
 
 ## 📦 Deployment
 
