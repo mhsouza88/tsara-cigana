@@ -38,10 +38,11 @@ export function StudyPage() {
   return (
     <Stack spacing={2} className="catalog">
       <Typography variant="h1">{t('studyTitle')}</Typography>
-      <Stack spacing={2} direction={{ xs: 'column', sm: 'row' }}>
+      <Stack spacing={2} direction={{ xs: 'column', md: 'row' }}>
         <TextField
           fullWidth
           type="search"
+          slotProps={{ inputLabel: { shrink: true } }}
           label={t('search')}
           placeholder={t('nameExample')}
           value={search.name}
@@ -50,6 +51,7 @@ export function StudyPage() {
         <TextField
           fullWidth
           type="search"
+          slotProps={{ inputLabel: { shrink: true } }}
           label={t('keyword')}
           placeholder={t('tagExample')}
           value={search.keyword}

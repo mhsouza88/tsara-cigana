@@ -5,13 +5,29 @@
   gap: var(--mui-spacing);
   flex-wrap: wrap;
   padding: var(--mui-spacing) 5%;
-  color: var(--mui-palette-text-secondary);
+  color: var(--footer-tone);
+  background: var(--bar-surface);
+  min-height: 62px;
+  .MuiButton-root {
+    font: inherit;
+    color: var(--footer-link);
+  }
+  .MuiButton-root:hover {
+    background: var(--mui-palette-secondary-main);
+  }
   font-size: var(--mui-typography-body2-fontSize, 0.875rem);
   div {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: calc(0.5 * var(--mui-spacing));
     text-align: center;
   }
   @media (max-width: 800px) {
     justify-content: center;
+    gap: 0 calc(2.25 * var(--mui-spacing));
+    padding-inline: 4%;
+    font-size: 0.75rem;
     div {
       order: 3;
       flex-basis: 100%;
@@ -22,7 +38,7 @@
   align-items: center;
   padding: calc(2 * var(--mui-spacing));
   border-radius: var(--mui-shape-borderRadius);
-  background: var(--mui-palette-background-default);
+  background: var(--panel-inset);
   .artwork {
     max-width: 7rem;
     image-rendering: pixelated;

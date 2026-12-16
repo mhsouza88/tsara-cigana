@@ -1,38 +1,78 @@
 header .site-toolbar {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
-  gap: var(--mui-spacing);
-  min-height: calc(11 * var(--mui-spacing));
+  gap: calc(1.5 * var(--mui-spacing));
+  min-height: 88px;
   padding-inline: 5%;
+  background: var(--bar-surface);
+  .brand-logo .artwork {
+    max-width: 172px;
+  }
   nav {
     display: flex;
     align-items: center;
+    justify-content: center;
+    gap: calc(4.5 * var(--mui-spacing));
+  }
+  nav a {
+    padding-inline: 0;
+    min-width: 0;
+    font-size: 1rem;
+    font-weight: 400;
   }
   nav a:not(.active) {
-    color: var(--mui-palette-text-secondary);
+    color: var(--muted-link);
   }
   .language-button {
     justify-self: end;
     gap: var(--mui-spacing);
-    border: 1px solid var(--mui-palette-divider);
+    border: 1px solid var(--control-line);
+    background: var(--mui-palette-background-paper);
+    color: var(--language-tone);
+    padding-inline: calc(1.5 * var(--mui-spacing));
+    font-size: 0.8125rem;
   }
-  @media (max-width: 700px) {
-    grid-template-columns: minmax(0, 1fr) auto 1fr;
-    min-height: calc(9 * var(--mui-spacing));
+  @media (max-width: 800px) {
+    grid-template-columns: auto 1fr auto;
+    min-height: 68px;
     padding-inline: 3%;
+    gap: calc(0.75 * var(--mui-spacing));
+    .brand-logo .artwork {
+      width: clamp(84px, 25vw, 120px);
+    }
+    nav {
+      gap: clamp(10px, 3vw, 20px);
+    }
+    nav a {
+      font-size: 0.875rem;
+    }
+    nav .MuiButton-startIcon {
+      margin-inline: 0 4px;
+      svg {
+        font-size: 1rem;
+      }
+    }
     .language-button {
       min-width: 44px;
+      padding: 0;
     }
-    .language-button span:first-of-type,
-    nav a > span:first-child {
+    .language-button > span:first-of-type {
+      display: none;
+    }
+  }
+  @media (max-width: 405px) {
+    nav .MuiButton-startIcon {
       display: none;
     }
     nav a {
-      min-width: 0;
-      padding-inline: calc(0.6 * var(--mui-spacing));
+      font-size: 0.8125rem;
     }
   }
-  @media (max-width: 480px) {
-    grid-template-columns: minmax(0, 1fr) auto 44px;
+  @media (max-width: 289px) {
+    grid-template-columns: 1fr auto;
+    nav {
+      grid-row: 2;
+      grid-column: 1/-1;
+    }
   }
 }

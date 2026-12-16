@@ -11,7 +11,7 @@ import {
   useMediaQuery,
 } from '@mui/material'
 import Shuffle from '@mui/icons-material/Shuffle'
-import AutoAwesome from '@mui/icons-material/AutoAwesome'
+import Sun from '@mui/icons-material/WbSunnyOutlined'
 import { useState, useEffect, useRef } from 'react'
 import { useOutletContext } from 'react-router'
 import { useTranslation } from 'react-i18next'
@@ -116,7 +116,10 @@ export function DrawPage() {
       >
         <OracleScene onReady={() => setLoading(false)} />
       </Stack>
-      <Stack sx={styles.panel} spacing={2} className="draw-panel">
+      <Stack
+        sx={styles.panel}
+        className={priority ? 'draw-panel priority' : 'draw-panel'}
+      >
         <ToggleButtonGroup
           exclusive
           size="small"
@@ -157,7 +160,7 @@ export function DrawPage() {
             onSelect={select}
           />
         )}
-        <Stack sx={styles.actions} direction="row">
+        <Stack className="draw-actions" sx={styles.actions} direction="row">
           <Button
             variant="contained"
             startIcon={<Shuffle />}
@@ -168,7 +171,7 @@ export function DrawPage() {
           </Button>
           <Button
             variant="outlined"
-            startIcon={<AutoAwesome />}
+            startIcon={<Sun />}
             disabled={busy}
             onClick={today}
           >
@@ -188,9 +191,24 @@ export function DrawPage() {
 }
 
 const styles = {
-  layout: { alignItems: 'center', gap: { xs: 2, md: 5 } },
-  scene: { flex: 1.1, width: '100%', maxWidth: { xs: 540, md: 'none' } },
-  panel: { flex: 1, alignItems: 'center', width: '100%' },
+  layout: {
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: { xs: 3.25, md: 0 },
+  },
+  scene: {
+    width: { xs: '100%', md: '51%' },
+    maxWidth: { xs: 540, md: 'none' },
+  },
+  panel: {
+    alignItems: 'center',
+    width: { xs: '100%', md: '46%' },
+    maxWidth: { xs: 490, md: 'none' },
+  },
   loader: { alignItems: 'center' },
-  actions: { flexWrap: 'wrap', justifyContent: 'center', gap: 1 },
+  actions: {
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    gap: { xs: 0.875, md: 1.5 },
+  },
 } as const

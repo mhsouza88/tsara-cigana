@@ -11,12 +11,19 @@
 }
 .reading .zoom-card {
   flex-direction: column;
-  width: min(44%, 12rem);
+  width: min(43%, 14.375rem);
+  .artwork {
+    filter: drop-shadow(var(--spread-shadow));
+    border-radius: calc(0.5 * var(--mui-shape-borderRadius));
+  }
   padding: 0;
   gap: var(--mui-spacing);
 }
 .reading-copy {
   flex: 1;
+  & > .MuiTypography-overline {
+    letter-spacing: 0.18em;
+  }
   min-width: 0;
   width: 100%;
 }

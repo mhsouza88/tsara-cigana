@@ -2,6 +2,12 @@
   align-items: start;
 }
 .catalog {
+  & > h1 {
+    font-size: 2.3125rem;
+    @media (max-width: 800px) {
+      font-size: 1.5625rem;
+    }
+  }
   max-width: 1150px;
   width: 100%;
   margin: auto;
@@ -12,6 +18,14 @@
 }
 .filters {
   align-items: flex-start;
+  .MuiChip-root.MuiChip-colorDefault {
+    background: var(--list-fill);
+    color: var(--mui-palette-text-primary);
+    border: 1px solid var(--control-line);
+  }
+  .MuiButton-root {
+    text-decoration: underline;
+  }
 }
 @media (min-width: 801px) {
   .filters {
@@ -21,17 +35,23 @@
 }
 .result-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr));
   gap: var(--mui-spacing);
+  @media (max-width: 800px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 .result-list button {
   justify-content: start;
   text-align: left;
-  gap: calc(2 * var(--mui-spacing));
+  gap: calc(1.5 * var(--mui-spacing));
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.35;
   min-height: 50px;
   color: var(--mui-palette-text-primary);
-  background: var(--mui-palette-background-paper);
-  border: 1px solid var(--mui-palette-divider);
+  background: var(--list-fill);
+  border: 1px solid var(--list-line);
   border-radius: calc(0.7 * var(--mui-shape-borderRadius));
   span:first-child {
     color: var(--mui-palette-primary-main);
@@ -40,7 +60,11 @@
     margin-left: auto;
   }
   &:hover {
-    background: var(--mui-palette-secondary-main);
+    background: var(--mui-palette-primary-main);
+    color: var(--mui-palette-primary-contrastText);
+    span:first-child {
+      color: inherit;
+    }
   }
 }
 .empty .artwork {
