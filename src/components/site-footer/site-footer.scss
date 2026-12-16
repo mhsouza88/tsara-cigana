@@ -8,6 +8,11 @@
   color: var(--footer-tone);
   background: var(--bar-surface);
   min-height: 62px;
+  > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: calc(5.5 * var(--mui-spacing));
+  }
   .MuiButton-root {
     font: inherit;
     color: var(--footer-link);

@@ -80,5 +80,10 @@
   "character": "Aurora é a nossa pequena cartomante. Ela recebe você à luz das velas e, se você se perder pelo site, aparece sob as estrelas para mostrar o caminho de volta.",
   "artwork": "Criei as ilustrações das 78 cartas, os cenários e a personagem em pixel art com a ajuda do ChatGPT.",
   "musicTitle": "Luar de Veludo",
-  "soundtrack": "A trilha original em estilo 16 bits foi criada com o ChatGPT para acompanhar as tiragens. Para ouvir, ative a música de fundo em Efeitos."
+  "soundtrack": "A trilha original em estilo 16 bits foi criada com o ChatGPT para acompanhar as tiragens. Para ouvir, ative a música de fundo em Efeitos.",
+  "drawTitle": "Tiragem de tarô interativa",
+  "drawDescription": "Tire uma carta de tarô, explore uma tiragem de cinco cartas ou estude os significados das 78 cartas ilustradas em português e inglês.",
+  "studyDescription": "Busque as 78 cartas de tarô por nome, palavra-chave, arcano, naipe ou corte. Explore os significados para amor, carreira e finanças.",
+  "cardTitle": "{{name}} — Significado no tarô",
+  "missingDescription": "Página não encontrada. Volte à tiragem de tarô ou consulte o caderno de estudos."
 }

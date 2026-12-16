@@ -1,3 +1,4 @@
+import { usePageMetadata } from '@/app/usePageMetadata'
 import {
   Button,
   Stack,
@@ -62,6 +63,7 @@ export function DrawPage() {
   const [ready, setReady] = useState(-1)
   const [loading, setLoading] = useState(true)
   const [reading, setReading] = useState<{ card: Card; day?: Date }>()
+  usePageMetadata('draw', reading?.card)
   const [turning, setTurning] = useState(false)
   const timer = useRef<number>(0)
   const priority = mode === 'priority'
@@ -133,7 +135,9 @@ export function DrawPage() {
           <ToggleButton value="free">{t('free')}</ToggleButton>
           <ToggleButton value="priority">{t('priority')}</ToggleButton>
         </ToggleButtonGroup>
-        <Typography variant="h1">{t(priority ? 'five' : 'choose')}</Typography>
+        <Typography id="page-title" variant="h1">
+          {t(priority ? 'five' : 'choose')}
+        </Typography>
         {priority ? (
           <Guide />
         ) : (

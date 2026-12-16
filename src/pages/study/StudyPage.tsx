@@ -1,3 +1,4 @@
+import { usePageMetadata } from '@/app/usePageMetadata'
 import { Button, Chip, Stack, Typography, TextField } from '@mui/material'
 import { useState } from 'react'
 import { useParams, useNavigate } from 'react-router'
@@ -23,11 +24,12 @@ const symbols = {
   swords: '♠',
   cups: '♥',
 }
-export function StudyPage() {
+export function StudyPage({ sharedCard }: { sharedCard?: Card }) {
   const { t, i18n } = useTranslation()
   const language = i18n.language as Language
   const [search, setSearch] = useState(initial)
   const [selected, setSelected] = useState<Card>()
+  usePageMetadata('study', sharedCard ?? selected)
   const { results, suggestions } = searchDeck(search, language)
   const update = (next: Partial<Search>) => setSearch({ ...search, ...next })
   function toggle(group: keyof typeof filters, key: string) {
@@ -37,7 +39,9 @@ export function StudyPage() {
   const clear = () => setSearch(initial)
   return (
     <Stack spacing={2} className="catalog">
-      <Typography variant="h1">{t('studyTitle')}</Typography>
+      <Typography id="page-title" variant="h1">
+        {t('studyTitle')}
+      </Typography>
       <Stack spacing={2} direction={{ xs: 'column', md: 'row' }}>
         <TextField
           fullWidth
@@ -139,7 +143,7 @@ export function StudyCardPage() {
   if (!card) return <NotFoundPage />
   return (
     <>
-      <StudyPage />
+      <StudyPage sharedCard={card} />
       <ReadingDialog
         card={card}
         results={deck}

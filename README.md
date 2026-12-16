@@ -83,8 +83,8 @@ flowchart TD
 - **Browser only** — The deck is small and the readings are fixed, so the app can run on GitHub Pages without a server. Browser storage keeps the daily card and preferences on each device.
 - **Local content** — [The deck](src/data/deck.ts) sets the card order. The two JSON files in [src/data](src/data/) use that same order. The app loads the [artwork](public/art/) separately so it can show a list of names without downloading all 78 illustrations.
 - **Languages** — i18next handles [interface text](src/i18n/). The reading dialog uses the selected language and card index to show the right text without drawing again.
-- **Shareable links** — Hash routes keep the page path after the `#`. This lets GitHub Pages open a shared card directly, even after a refresh.
-- **Accessibility** — A skip link takes keyboard users to the main content. Arrow keys move between study results in the dialog. The scene and shuffle respect reduced motion preferences.
+- **Shareable links** — Hash routes keep the page path after the `#`. This lets GitHub Pages open a shared card directly, even after a refresh. Titles and descriptions follow the current page, card and language. Social previews use one bilingual description because all links share the same HTML file.
+- **Accessibility** — Use the skip link to reach the main content. In Study, use the arrow keys to move between cards and Escape to close the enlarged artwork or reading. Choose **Effects → Reduce animations** for still scenes and instant card reveals. Tsara also follows your system’s reduced motion setting.
 
 ## 🧪 Check your changes
 

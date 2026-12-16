@@ -80,5 +80,10 @@
   "character": "Aurora is our little fortune teller. She welcomes you by candlelight, and if you lose your way on the site, she appears under the stars to guide you back.",
   "artwork": "I created the illustrations for all 78 cards, the scenery and Aurora in pixel art with the help of ChatGPT.",
   "musicTitle": "Luar de Veludo (Velvet Moonlight)",
-  "soundtrack": "The original 16-bit soundtrack was created with ChatGPT to accompany your readings. To listen, turn on background music in Effects."
+  "soundtrack": "The original 16-bit soundtrack was created with ChatGPT to accompany your readings. To listen, turn on background music in Effects.",
+  "drawTitle": "Interactive tarot reading",
+  "drawDescription": "Draw a tarot card, explore a five-card spread or study the meanings of all 78 illustrated cards in English and Portuguese.",
+  "studyDescription": "Search all 78 tarot cards by name, keyword, arcana, suit or court rank. Explore each card’s meaning for love, career and finances.",
+  "cardTitle": "{{name}} — Tarot card meaning",
+  "missingDescription": "The requested page could not be found. Return to the tarot reading or browse the study guide."
 }
