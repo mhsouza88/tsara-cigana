@@ -50,7 +50,7 @@ it('navigates only the filtered set and restores the reading after zoom', async 
   fireEvent.click(button(/Previous/))
   fireEvent.click(button(/Next/))
   fireEvent.click(button('Enlarge card'))
-  const zoom = await screen.findByRole('dialog')
+  const zoom = await screen.findByRole('dialog', { name: deck[1].names.en })
   expect(within(zoom).getByRole('img').getAttribute('alt')).toBe(
     deck[1].names.en,
   )

@@ -67,7 +67,7 @@ export function ReadingDialog({
       >
         <Close />
       </IconButton>
-      <DialogContent key={card.id}>
+      <DialogContent>
         <Stack
           className="reading"
           direction={{ xs: 'column', md: 'row' }}
@@ -84,14 +84,19 @@ export function ReadingDialog({
           </Button>
           <Stack spacing={2} className="reading-copy">
             {position && (
-              <Typography variant="h3" color="primary">
+              <Typography component="p" variant="h3" color="primary">
                 {position}
               </Typography>
             )}
             <Typography variant="overline" color="primary">
               {t(card.group === 'major' ? 'major' : 'minor')}
             </Typography>
-            <Typography variant="h2" id="reading-title">
+            <Typography
+              variant="h2"
+              id="reading-title"
+              aria-live="polite"
+              aria-atomic="true"
+            >
               {name}
             </Typography>
             <CardReading card={card} />
@@ -103,7 +108,7 @@ export function ReadingDialog({
                 <Button disabled={index === 0} onClick={() => move(-1)}>
                   ← {t('previous')}
                 </Button>
-                <Typography variant="caption" aria-live="polite">
+                <Typography variant="caption">
                   {index + 1} / {results.length}
                 </Typography>
                 <Button
@@ -125,7 +130,7 @@ export function ReadingDialog({
       <Dialog
         open={zoom}
         onClose={() => setZoom(false)}
-        aria-label={name}
+        slotProps={{ paper: { 'aria-label': name } }}
         maxWidth="sm"
         className="full-card"
       >

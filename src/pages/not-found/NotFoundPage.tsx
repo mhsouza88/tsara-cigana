@@ -1,3 +1,4 @@
+import { usePageMetadata } from '@/app/usePageMetadata'
 import { Stack, Typography, Button } from '@mui/material'
 import { Link, useOutletContext } from 'react-router'
 import type { EffectsState } from '@/components/effects/Effects'
@@ -6,6 +7,7 @@ import { Artwork } from '@/components/artwork/Artwork'
 import { artUrl } from '@/data/deck'
 export function NotFoundPage() {
   const { t } = useTranslation()
+  usePageMetadata('missing')
   const { reduced } = useOutletContext<EffectsState>()
   return (
     <Stack
@@ -25,7 +27,7 @@ export function NotFoundPage() {
         <Typography component="span" variant="h3" color="primary">
           404
         </Typography>
-        <Typography variant="h1" align="center">
+        <Typography id="page-title" variant="h1" align="center">
           {t('missing')}
         </Typography>
         <Typography align="center">{t('missingText')}</Typography>

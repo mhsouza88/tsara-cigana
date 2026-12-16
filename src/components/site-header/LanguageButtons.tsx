@@ -49,18 +49,19 @@ const languageOptions = [
 
 export function LanguageButtons() {
   const { t, i18n } = useTranslation()
+  const code = i18n.language.toUpperCase()
   const [anchor, setAnchor] = useState<HTMLElement | null>(null)
   return (
     <>
       <Button
         className="language-button"
         aria-haspopup="menu"
-        aria-label={t('language')}
+        aria-label={code + ' — ' + t('language')}
         aria-expanded={!!anchor}
         onClick={(e) => setAnchor(e.currentTarget)}
       >
         <Translate />
-        <span>{i18n.language.toUpperCase()}</span>
+        <span>{code}</span>
       </Button>
       <Menu anchorEl={anchor} open={!!anchor} onClose={() => setAnchor(null)}>
         {languageOptions.map(({ language, label, Flag }) => (
