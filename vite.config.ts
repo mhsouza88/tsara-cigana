@@ -7,6 +7,7 @@ export default defineConfig({
   plugins: [react()],
   build: {
     rolldownOptions: {
+      input: ['index.html', 'pt-br/index.html'],
       output: {
         codeSplitting: {
           groups: [
