@@ -11,7 +11,7 @@ export function SiteHeader() {
   return (
     <AppBar position="static" color="transparent" elevation={0}>
       <Toolbar className="site-toolbar">
-        <BrandLogo placement="header" />
+        <BrandLogo />
         <nav aria-label={t('navigation')}>
           <Button
             component={NavLink}
