@@ -12,8 +12,6 @@ Draw a tarot card, look closely at the artwork, and explore what it means. Tsara
 
 <p align="center">
   <a href="https://mhsouza88.github.io/tsara-cigana/"><strong>Try the app</strong></a>
-  ·
-  <a href="https://github.com/mhsouza88/tsara-cigana/tree/develop"><strong>View the source code</strong></a>
 </p>
 
 ## 🌙 About the project
@@ -53,10 +51,8 @@ The first visit starts in English. Choose **Português** in the header to switch
 
 Install Git, Node.js 24 and npm. The exact Node.js version used in CI is in `.node-version`.
 
-The `main` branch contains only this README. Clone `develop` to get the app.
-
 ```sh
-git clone --branch develop https://github.com/mhsouza88/tsara-cigana.git
+git clone https://github.com/mhsouza88/tsara-cigana.git
 cd tsara-cigana
 npm ci
 npm run dev
@@ -84,13 +80,15 @@ Open the local URL printed by Vite. The app uses the `/tsara-cigana/` base path.
 | `npm run preview`            | Serves the latest production build locally  |
 | `npm run format`             | Formats the project with Prettier           |
 
-Open `coverage/index.html` after running `npm run test:coverage` to see which lines and branches the tests exercise.
+Open `coverage/index.html` after running `npm run test:coverage` to see which lines and branches the tests exercise. CI requires at least 85% coverage for lines, branches, functions and statements.
 
 Tests cover reduced motion during shuffling, the 78 illustrations, bilingual readings, language preferences, card draws, study filters and error handling.
 
 ## 📦 Deployment
 
-Open pull requests against `develop`. GitHub Actions runs lint, architecture checks, tests and the production build. After a merge, the workflow publishes the build to GitHub Pages when `PAGES_DEPLOY_ENABLED` is set to `true`.
+Open pull requests against `develop`, the default branch. GitHub Actions runs lint, architecture checks, tests and the production build. After a merge, the workflow publishes the build to GitHub Pages when `PAGES_DEPLOY_ENABLED` is set to `true`.
+
+Dependabot checks npm packages and GitHub Actions every other Monday at 9 a.m. São Paulo time. It groups minor and patch updates by ecosystem and proposes major updates separately. Review and merge these pull requests manually.
 
 ## 🎨 Credits
 
