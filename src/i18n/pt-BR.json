@@ -64,6 +64,8 @@
   "settings": "Efeitos",
   "music": "Música de fundo",
   "sound": "Som ao embaralhar",
+  "reduceMotion": "Reduzir animações",
+  "systemMotion": "Reduzir animações (ajuste do sistema)",
   "cursor": "Cursor de estrela",
   "audioError": "Falha ao reproduzir o áudio. Tente novamente.",
   "profile": "@mhsouza88 no GitHub (abre em nova aba)",

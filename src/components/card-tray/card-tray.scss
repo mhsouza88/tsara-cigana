@@ -92,7 +92,7 @@
     top: 100%;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
+body:not(.reduced-motion) {
   .revealed-card img {
     animation: turn-card 0.38s ease-out;
   }

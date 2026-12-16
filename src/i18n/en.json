@@ -64,6 +64,8 @@
   "settings": "Effects",
   "music": "Background music",
   "sound": "Shuffle sound",
+  "reduceMotion": "Reduce animations",
+  "systemMotion": "Reduce animations (system setting)",
   "cursor": "Star cursor",
   "audioError": "Could not play audio. Try again.",
   "profile": "@mhsouza88 on GitHub (opens in a new tab)",

@@ -1,31 +1,20 @@
 import { cleanup, render, screen } from '@testing-library/react'
 import { ThemeProvider } from '@mui/material'
-import { afterEach, expect, it, vi } from 'vitest'
+import { afterEach, expect, it } from 'vitest'
 import { OracleScene } from '@/components/oracle-scene/OracleScene'
 import '@/i18n/i18n'
 import { theme } from '@/theme/theme'
 
 function renderScene(reducedMotion: boolean) {
-  vi.stubGlobal(
-    'matchMedia',
-    vi.fn().mockImplementation((query: string) => ({
-      matches: reducedMotion && query.includes('prefers-reduced-motion'),
-      addEventListener: vi.fn(),
-      removeEventListener: vi.fn(),
-      addListener: vi.fn(),
-      removeListener: vi.fn(),
-    })),
-  )
   return render(
     <ThemeProvider theme={theme}>
-      <OracleScene />
+      <OracleScene reduced={reducedMotion} />
     </ThemeProvider>,
   )
 }
 
 afterEach(() => {
   cleanup()
-  vi.unstubAllGlobals()
 })
 
 it('renders candle light with the animated scene', () => {

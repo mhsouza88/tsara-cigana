@@ -52,7 +52,7 @@
 .loading-card img {
   width: 54px;
 }
-@media (prefers-reduced-motion: no-preference) {
+body:not(.reduced-motion) {
   .loading-card img {
     animation: spin-card 1s linear infinite;
   }

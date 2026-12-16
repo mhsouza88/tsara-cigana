@@ -7,7 +7,9 @@ it('persists optional effects and keeps shuffling usable without audio support',
   fireEvent.load(screen.getByAltText(/Aurora at/))
   fireEvent.click(button(/Effects/))
   fireEvent.click(screen.getByLabelText('Star cursor'))
-  fireEvent.click(screen.getByLabelText('Shuffle sound'))
+  expect(
+    screen.getByLabelText('Reduce animations (system setting)'),
+  ).toHaveProperty('disabled', true)
   expect(localStorage.getItem('tsara.sound')).toBe('true')
   expect(document.body.classList.contains('starry')).toBe(true)
   await closeDialog()
@@ -65,4 +67,24 @@ it('starts silent, handles failed downloads, retries and stops on page hide', as
   fireEvent(window, new Event('pagehide'))
   expect(stop).toHaveBeenCalledTimes(2)
   expect(music.checked).toBe(false)
+})
+
+it('enables motion and shuffle sound by default and saves independent choices', async () => {
+  await renderApp('/study', false)
+  fireEvent.click(button(/Effects/))
+  const motion = screen.getByLabelText('Reduce animations')
+  const sound = screen.getByLabelText('Shuffle sound')
+  expect(motion).toHaveProperty('checked', false)
+  expect(sound).toHaveProperty('checked', true)
+  expect(screen.getByLabelText('Star cursor')).toHaveProperty('checked', false)
+  expect(screen.getByLabelText('Background music')).toHaveProperty(
+    'checked',
+    false,
+  )
+  fireEvent.click(motion)
+  expect(document.body.classList.contains('reduced-motion')).toBe(true)
+  expect(sound).toHaveProperty('checked', true)
+  fireEvent.click(sound)
+  expect(localStorage.getItem('tsara.sound')).toBe('false')
+  expect(localStorage.getItem('tsara.reduceMotion')).toBe('true')
 })

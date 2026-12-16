@@ -1,13 +1,18 @@
-import { Stack, useMediaQuery } from '@mui/material'
+import { Stack } from '@mui/material'
 import { useTranslation } from 'react-i18next'
 import { Artwork } from '@/components/artwork/Artwork'
 import '@/components/oracle-scene/oracle-scene.scss'
 import { artUrl } from '@/data/deck'
 
-export function OracleScene({ onReady }: { onReady?: () => void }) {
+export function OracleScene({
+  onReady,
+  reduced,
+}: {
+  onReady?: () => void
+  reduced: boolean
+}) {
   const { t } = useTranslation()
-  const reduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
-  const playing = !reduceMotion
+  const playing = !reduced
   return (
     <Stack component="figure" className="oracle-scene" spacing={1}>
       <div className="oracle-scene-art">
