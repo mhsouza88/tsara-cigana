@@ -18,6 +18,17 @@ jobs:
       - run: npm run architecture:check
       - run: npm run test:coverage
       - run: npm run build
+      - run: npx playwright install --with-deps --only-shell chromium
+      - name: Run browser tests
+        id: browser-tests
+        run: npm run test:e2e
+      - name: Save failed browser traces
+        if: failure() && steps.browser-tests.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-traces
+          path: test-results/**/trace.zip
+          retention-days: 7
       - name: Generate line coverage badge
         run: node scripts/coverage-badge.mjs
       - name: Upload the Pages artifact
