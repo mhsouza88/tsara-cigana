@@ -1,3 +1,4 @@
+import { StarField } from '@/components/site-layout/StarField'
 import { Container, Stack } from '@mui/material'
 import { Outlet } from 'react-router'
 import { useTranslation } from 'react-i18next'
@@ -12,6 +13,7 @@ export function SiteLayout() {
 
   return (
     <Stack className="site-shell">
+      <StarField />
       <a
         className="skip-link"
         href="#main-content"
@@ -27,7 +29,8 @@ export function SiteLayout() {
         component="main"
         id="main-content"
         tabIndex={-1}
-        maxWidth="lg"
+        disableGutters
+        maxWidth={false}
         className="site-content"
       >
         <Outlet context={effects.onShuffle} />

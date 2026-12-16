@@ -4,9 +4,50 @@
     min-width: 0;
   }
 }
-.draw-panel .MuiToggleButton-root {
-  padding-inline: calc(2 * var(--mui-spacing));
-  min-height: 44px;
+.draw-panel {
+  h1 {
+    margin-block: calc(1.75 * var(--mui-spacing));
+    line-height: 1.25;
+  }
+  &.priority h1 {
+    font-size: clamp(1.625rem, 2.4vw, 2.5rem);
+    margin-bottom: 0;
+  }
+  &.priority > .MuiButton-text {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+.draw-actions .MuiButton-outlined {
+  background: var(--daily-fill);
+  border-color: var(--daily-line);
+  padding-inline: calc(2.5 * var(--mui-spacing));
+  font-size: 1rem;
+  font-weight: 400;
+  min-height: 48px;
+  &:hover {
+    background: var(--mui-palette-secondary-main);
+  }
+}
+@media (max-width: 800px) {
+  .draw-panel h1 {
+    font-size: 2.125rem;
+    margin-block: var(--mui-spacing);
+  }
+  .draw-panel p,
+  .draw-actions .MuiButton-outlined {
+    font-size: 0.875rem;
+  }
+  .draw-actions .MuiButton-outlined {
+    min-height: 44px;
+    padding-inline: calc(1.75 * var(--mui-spacing));
+  }
+}
+@media (max-width: 380px) {
+  .draw-actions .MuiButton-root {
+    font-size: 0.8125rem;
+    padding-inline: var(--mui-spacing);
+  }
 }
 .loading-card img {
   width: 54px;
