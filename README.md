@@ -2,7 +2,7 @@
 
 An illustrated tarot reading and study app built with React, TypeScript, Vite, and Material UI 9.
 
-The app starts in English on the first visit. Use **Português** or **English** in the header to change languages and save your preference in this browser.
+Share the [English homepage](https://mhsouza88.github.io/tsara-cigana/) or the [Brazilian Portuguese homepage](https://mhsouza88.github.io/tsara-cigana/pt-br/) for a localized preview. Each entry sets the initial language unless a visitor has already saved a preference. Use **Português** or **English** in the header to change languages and save your preference in this browser.
 
 ## Run locally
 

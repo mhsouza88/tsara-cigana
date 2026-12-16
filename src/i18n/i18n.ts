@@ -8,13 +8,17 @@ export type Language = 'en' | 'pt-BR'
 
 export function getInitialLanguage(
   storage?: Pick<Storage, 'getItem'>,
+  pathname = window.location.pathname,
 ): Language {
-  try {
-    return (storage ?? window.localStorage).getItem(languageKey) === 'pt-BR'
+  const fallback =
+    pathname.endsWith('/pt-br/') || pathname.endsWith('/pt-br/index.html')
       ? 'pt-BR'
       : 'en'
+  try {
+    const saved = (storage ?? window.localStorage).getItem(languageKey)
+    return saved === 'pt-BR' || saved === 'en' ? saved : fallback
   } catch {
-    return 'en'
+    return fallback
   }
 }
 

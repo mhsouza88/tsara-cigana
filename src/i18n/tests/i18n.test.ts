@@ -20,6 +20,16 @@ describe('language preference', () => {
     expect(i18n.t('draw')).toBe('Reading')
   })
 
+  it('uses the shared page language until the visitor chooses a preference', () => {
+    const path = '/tsara-cigana/pt-br/'
+    expect(getInitialLanguage(localStorage, path)).toBe('pt-BR')
+    expect(localStorage.getItem(languageKey)).toBeNull()
+    localStorage.setItem(languageKey, 'en')
+    expect(getInitialLanguage(localStorage, path)).toBe('en')
+    localStorage.setItem(languageKey, 'pt-BR')
+    expect(getInitialLanguage(localStorage, '/tsara-cigana/')).toBe('pt-BR')
+  })
+
   it('uses English when storage is blocked', () => {
     expect(
       getInitialLanguage({
