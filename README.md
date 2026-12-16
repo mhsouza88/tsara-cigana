@@ -2,7 +2,9 @@
 
 Draw a tarot card, look closely at the artwork, and explore what it means. Tsara brings all 78 cards together in a bilingual study guide with pixel art, two reading modes and an optional soundtrack.
 
-**[Try the app](https://mhsouza88.github.io/tsara-cigana/)** · [Browse the deck](https://mhsouza88.github.io/tsara-cigana/#/study) · [View the source code](https://github.com/mhsouza88/tsara-cigana/tree/develop)
+<p align="center">
+  <a href="https://mhsouza88.github.io/tsara-cigana/"><strong>Try the app</strong></a>
+</p>
 
 ## 🌙 About the project
 
@@ -79,8 +81,8 @@ Open pull requests against `develop`. GitHub Actions runs lint, architecture che
 
 ## 🎨 Credits
 
-- **Author** — [Maria Helena Souza](https://github.com/mhsouza88), software engineer and fortune teller.
+- **Author** — [Maria Helena Souza](https://github.com/mhsouza88), software engineer.
 - **Artwork** — I created Aurora, the scenes and all 78 card illustrations with the help of ChatGPT.
 - **Music** — _Luar de Veludo (Velvet Moonlight)_, an original 16-bit track created with ChatGPT.
-- **Study reference** — _The Tarot Bible_ by Sarah Bartlett. Page numbers in the app refer to the Portuguese PDF.
+- **Study reference** — _The Tarot Bible_ by Sarah Bartlett. The app uses the Portuguese edition of the book. Page numbers may vary by edition.
 - **Fonts** — DM Sans and Playfair Display. Their licenses are in `public/fonts/`.
