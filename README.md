@@ -1,30 +1,88 @@
-# Tsara Rosa dos Ventos
+# 🔮 Tsara Rosa dos Ventos
 
-An illustrated tarot reading and study app built with React, TypeScript, Vite, and Material UI 9.
+Draw a tarot card, look closely at the artwork, and explore what it means. Tsara brings all 78 cards together in a bilingual study guide with pixel art, two reading modes and an optional soundtrack.
 
-The app starts in English on the first visit. Use **Português** or **English** in the header to change languages and save your preference in this browser.
+<p align="center">
+  <a href="https://mhsouza88.github.io/tsara-cigana/"><strong>Try the app</strong></a>
+</p>
 
-## Run locally
+## 🌙 About the project
 
-Application source lives on the `develop` branch.
+I built Tsara to study tarot and keep my illustrations and reading notes in one place. Aurora, the fortune teller at the table, welcomes you to the deck. You can draw a card for fun or go straight to a card you want to study.
+
+The app runs in your browser. You do not need an account, an API key or a backend.
+
+## 🃏 What you can do
+
+- **Free draw** — Pick one of five cards. Open the illustration, read its meaning or shuffle again.
+- **My priorities** — Reveal five cards in a spread. Each position gives you a different question to consider.
+- **Card of the day** — Return to the same card until the next day in your local time, if browser storage is available.
+- **Study** — Search by name or keyword. Narrow the results by arcana, suit or court rank. Each entry includes a summary, keywords and notes on love, career and finances.
+- **Effects** — Turn on music, shuffle sounds or a star cursor on desktop. Music starts off.
+
+## 🧭 Try it out
+
+1. Open [The Star](https://mhsouza88.github.io/tsara-cigana/#/study/the-star) and enlarge the illustration.
+2. Pick a keyword from the reading. Close the card and enter the word in **Keyword** to find related cards.
+3. Open a result and use **Previous** or **Next** to compare the cards in your list.
+
+The first visit starts in English. Choose **Português** in the header to switch to Brazilian Portuguese. Both languages share one URL. Your browser remembers your choice when local storage is available.
+
+## 🧰 Tech stack
+
+| Area                     | Tools                                                     |
+| ------------------------ | --------------------------------------------------------- |
+| Interface                | React 19, TypeScript, Material UI 9, Material Icons, SCSS |
+| Navigation and languages | React Router, i18next, react-i18next                      |
+| Build and audio          | Vite, Web Audio API                                       |
+| Tests                    | Vitest, React Testing Library, jsdom                      |
+| Code quality             | ESLint, typescript-eslint, React Hooks plugin, Prettier   |
+| CI and hosting           | GitHub Actions, GitHub Pages                              |
+
+## 🚀 Run locally
+
+Install Git, Node.js 24 and npm. The exact Node.js version used in CI is in `.node-version`.
+
+The `main` branch contains only this README. Clone `develop` to get the app.
 
 ```sh
-git switch develop
+git clone --branch develop https://github.com/mhsouza88/tsara-cigana.git
+cd tsara-cigana
 npm ci
 npm run dev
 ```
 
-Open the URL printed by Vite. Draw one of five cards, open its study entry, or choose **Shuffle again** to start a new reading.
+Open the local URL printed by Vite. The app uses the `/tsara-cigana/` base path.
 
-## Verify
+## 🧩 How it works
 
-```sh
-npm run lint
-npm run architecture:check
-npm test
-npm run build
-```
+- **Local data** — `src/data/deck.ts` defines the card order and IDs. The English and Portuguese reading files follow that order. Images live in `public/art/`.
+- **Translations** — `src/i18n/` holds the interface text. Switching languages keeps the cards on the table.
+- **Routing** — Hash routes let you share a study entry and refresh it on GitHub Pages.
+- **Design** — `src/theme/` holds shared Material UI styles. Components and pages keep their own SCSS and tests nearby.
+- **Accessibility** — Keyboard users can skip to the main content and navigate readings. The main scene and card animations respect reduced motion preferences.
 
-The site is statically deployable. Client routes use hash navigation for GitHub Pages. The catalog is local, and the artwork is served from optimized files. The HTTP client is reserved for future remote data, with Axios restricted to `src/services/api.ts`.
+## 🧪 Check your changes
 
-This prototype includes the complete catalog, a short English reading per card, and draft Portuguese readings. Some cards use the deck back until their approved illustrations are integrated. Expanded study notes and English topic readings are planned for a later content pass.
+| Command                      | What it does                                |
+| ---------------------------- | ------------------------------------------- |
+| `npm run lint`               | Checks TypeScript and React code            |
+| `npm run architecture:check` | Checks import paths and boundaries          |
+| `npm test`                   | Runs the test suite                         |
+| `npm run build`              | Checks types and builds the site in `dist/` |
+| `npm run preview`            | Serves the latest production build locally  |
+| `npm run format`             | Formats the project with Prettier           |
+
+Tests cover the 78 illustrations, bilingual readings, language preferences, card draws, study filters and error handling.
+
+## 📦 Deployment
+
+Open pull requests against `develop`. GitHub Actions runs lint, architecture checks, tests and the production build. After a merge, the workflow publishes the build to GitHub Pages when `PAGES_DEPLOY_ENABLED` is set to `true`.
+
+## 🎨 Credits
+
+- **Author** — [Maria Helena Souza](https://github.com/mhsouza88), software engineer.
+- **Artwork** — I created Aurora, the scenes and all 78 card illustrations with the help of ChatGPT.
+- **Music** — _Luar de Veludo (Velvet Moonlight)_, an original 16-bit track created with ChatGPT.
+- **Study reference** — _The Tarot Bible_ by Sarah Bartlett. The app uses the Portuguese edition of the book. Page numbers may vary by edition.
+- **Fonts** — DM Sans and Playfair Display. Their licenses are in `public/fonts/`.
