@@ -3,7 +3,14 @@
 Draw a tarot card, look closely at the artwork, and explore what it means. Tsara brings all 78 cards together in a bilingual study guide with pixel art, two reading modes and an optional soundtrack.
 
 <p align="center">
+  <a href="https://github.com/mhsouza88/tsara-cigana/actions/workflows/verify.yml"><img alt="Build and tests on develop" src="https://github.com/mhsouza88/tsara-cigana/actions/workflows/verify.yml/badge.svg?branch=develop&amp;event=push" /></a>
+  <a href="https://github.com/mhsouza88/tsara-cigana/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/mhsouza88/tsara-cigana?label=release&amp;color=8b436b" /></a>
+</p>
+
+<p align="center">
   <a href="https://mhsouza88.github.io/tsara-cigana/"><strong>Try the app</strong></a>
+  ·
+  <a href="https://github.com/mhsouza88/tsara-cigana/tree/develop"><strong>View the source code</strong></a>
 </p>
 
 ## 🌙 About the project
