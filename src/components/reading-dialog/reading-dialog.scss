@@ -1,0 +1,32 @@
+.MuiDialog-root .close-modal {
+  position: absolute;
+  right: var(--mui-spacing);
+  top: var(--mui-spacing);
+  z-index: 1;
+  background: var(--mui-palette-background-paper);
+}
+.reading {
+  align-items: center;
+  padding-top: calc(3 * var(--mui-spacing));
+}
+.reading .zoom-card {
+  flex-direction: column;
+  width: min(44%, 12rem);
+  padding: 0;
+  gap: var(--mui-spacing);
+}
+.reading-copy {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+}
+.full-card .artwork {
+  object-fit: contain;
+  max-height: 90dvh;
+}
+@media (min-width: 801px) {
+  .reading .zoom-card {
+    width: 34%;
+    align-self: flex-start;
+  }
+}

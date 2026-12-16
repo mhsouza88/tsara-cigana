@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, render, screen } from '@testing-library/react'
 import { ThemeProvider } from '@mui/material'
 import { afterEach, expect, it, vi } from 'vitest'
 import { OracleScene } from '@/components/oracle-scene/OracleScene'
@@ -28,16 +28,9 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-it('pauses and restores the candle light with the scene', () => {
+it('renders candle light with the animated scene', () => {
   const { container } = renderScene(false)
   const glows = () => container.querySelectorAll('.candle-glow')
-  expect(glows()).toHaveLength(2)
-  fireEvent.click(screen.getByRole('button', { name: 'Pause scene' }))
-  expect(glows()).toHaveLength(0)
-  expect(screen.getByRole('img').getAttribute('src')).toContain(
-    'scene-still.png',
-  )
-  fireEvent.click(screen.getByRole('button', { name: 'Play scene' }))
   expect(glows()).toHaveLength(2)
   expect(screen.getByRole('img').getAttribute('src')).toContain('scene.gif')
 })
@@ -45,5 +38,7 @@ it('pauses and restores the candle light with the scene', () => {
 it('starts with the scene and candle light paused if reduced motion is preferred', () => {
   const { container } = renderScene(true)
   expect(container.querySelectorAll('.candle-glow')).toHaveLength(0)
-  expect(screen.getByRole('button', { name: 'Play scene' })).toBeTruthy()
+  expect(screen.getByRole('img').getAttribute('src')).toContain(
+    'scene-still.png',
+  )
 })

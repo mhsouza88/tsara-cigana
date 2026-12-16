@@ -36,18 +36,22 @@ it('reveals a card, clears the reading on shuffle, and opens the localized study
       </MemoryRouter>
     </ThemeProvider>,
   )
+  fireEvent.error(screen.getByAltText(/Aurora at/))
   const firstCard = () => screen.getByRole('button', { name: 'Reveal card 1' })
   await waitFor(() => expect(firstCard().hasAttribute('disabled')).toBe(false))
   fireEvent.click(firstCard())
-  expect(screen.getByRole('link', { name: 'Study this card' })).toBeTruthy()
-  fireEvent.click(screen.getByRole('button', { name: 'Shuffle again' }))
-  await waitFor(() => expect(firstCard().hasAttribute('disabled')).toBe(false))
-  expect(screen.queryByRole('link', { name: 'Study this card' })).toBeNull()
-  fireEvent.click(firstCard())
-  fireEvent.click(screen.getByRole('link', { name: 'Study this card' }))
-  expect(screen.getByRole('link', { name: 'Back to the deck' })).toBeTruthy()
-  fireEvent.click(screen.getByRole('button', { name: 'Português' }))
   expect(
-    await screen.findByRole('link', { name: 'Voltar ao baralho' }),
+    await screen.findByRole('link', { name: 'Study this card' }),
   ).toBeTruthy()
+  fireEvent.click(screen.getByRole('button', { name: 'Close' }))
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  fireEvent.click(screen.getByRole('button', { name: 'Shuffle' }))
+  await waitFor(() => expect(firstCard().hasAttribute('disabled')).toBe(false))
+  fireEvent.click(screen.getByRole('button', { name: 'My priorities' }))
+  fireEvent.click(firstCard())
+  expect(await screen.findByText('My main priority')).toBeTruthy()
+  fireEvent.click(screen.getByRole('link', { name: 'Study this card' }))
+  expect(await screen.findByText(/\d+ \/ 78/)).toBeTruthy()
+  await setLanguage('pt-BR')
+  expect(await screen.findByText('Amor')).toBeTruthy()
 })

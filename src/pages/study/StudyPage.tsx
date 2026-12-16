@@ -1,122 +1,156 @@
-import {
-  Button,
-  Grid,
-  MenuItem,
-  Paper,
-  Stack,
-  TextField,
-  Typography,
-} from '@mui/material'
+import { Button, Chip, Stack, Typography, TextField } from '@mui/material'
 import { useState } from 'react'
-import { Link, useParams } from 'react-router'
+import { useParams, useNavigate } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { Artwork } from '@/components/artwork/Artwork'
-import { CardReading } from '@/components/card-reading/CardReading'
-import { artUrl, deck, groups } from '@/data/deck'
-import '@/pages/study/study-page.scss'
 import type { Language } from '@/i18n/i18n'
+import { artUrl, deck, type Card } from '@/data/deck'
+import { Artwork } from '@/components/artwork/Artwork'
+import { ReadingDialog } from '@/components/reading-dialog/ReadingDialog'
 import { NotFoundPage } from '@/pages/not-found/NotFoundPage'
+import {
+  filters,
+  initial,
+  searchDeck,
+  type Search,
+} from '@/pages/study/catalog'
+import '@/pages/study/study-page.scss'
 
-function normalize(value: string) {
-  return value
-    .normalize('NFD')
-    .replace(/\p{Diacritic}/gu, '')
-    .toLowerCase()
-    .trim()
+const labels = { arc: 'arcana', suit: 'suits', rank: 'court' }
+const symbols = {
+  major: '',
+  pentacles: '♦',
+  wands: '♣',
+  swords: '♠',
+  cups: '♥',
 }
-
 export function StudyPage() {
   const { t, i18n } = useTranslation()
   const language = i18n.language as Language
-  const [query, setQuery] = useState('')
-  const [group, setGroup] = useState('all')
-  const cards = deck.filter(
-    (card) =>
-      (group === 'all' || group === card.group) &&
-      normalize(card.names[language]).includes(normalize(query)),
-  )
-
+  const [search, setSearch] = useState(initial)
+  const [selected, setSelected] = useState<Card>()
+  const { results, suggestions } = searchDeck(search, language)
+  const update = (next: Partial<Search>) => setSearch({ ...search, ...next })
+  function toggle(group: keyof typeof filters, key: string) {
+    if (group === 'arc') update({ arc: key, suit: '', rank: '' })
+    else update({ arc: 'minor', [group]: search[group] === key ? '' : key })
+  }
+  const clear = () => setSearch(initial)
   return (
-    <Stack spacing={3}>
-      <Typography component="h1" variant="h2">
-        {t('studyTitle')}
-      </Typography>
-      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
+    <Stack spacing={2} className="catalog">
+      <Typography variant="h1">{t('studyTitle')}</Typography>
+      <Stack spacing={2} direction={{ xs: 'column', sm: 'row' }}>
         <TextField
           fullWidth
+          type="search"
           label={t('search')}
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
+          placeholder={t('nameExample')}
+          value={search.name}
+          onChange={(e) => update({ name: e.target.value })}
         />
         <TextField
           fullWidth
-          select
-          label={t('study')}
-          value={group}
-          onChange={(event) => setGroup(event.target.value)}
-        >
-          {['all', ...groups].map((value) => (
-            <MenuItem key={value} value={value}>
-              {t(value)}
-            </MenuItem>
-          ))}
-        </TextField>
+          type="search"
+          label={t('keyword')}
+          placeholder={t('tagExample')}
+          value={search.keyword}
+          onChange={(e) => update({ keyword: e.target.value, exact: '' })}
+        />
       </Stack>
-      {!cards.length && <Typography role="status">{t('empty')}</Typography>}
-      <Grid container component="ul" className="study-grid" spacing={2}>
-        {cards.map((card) => (
-          <Grid
-            component="li"
-            key={card.id}
-            size={{ xs: 6, sm: 4, md: 3, lg: 2 }}
-          >
-            <Paper variant="outlined">
-              <Stack spacing={1} className="study-tile">
-                <Artwork
-                  alt=""
-                  src={card.image ?? artUrl('card-back.webp')}
-                  loading="lazy"
-                  width={240}
-                  height={360}
-                />
-                <Button component={Link} to={`/study/${card.id}`}>
-                  {card.names[language]}
-                </Button>
-              </Stack>
-            </Paper>
-          </Grid>
+      <Stack sx={styles.tags} direction="row">
+        {suggestions.map((tag) => (
+          <Chip
+            key={tag}
+            label={tag}
+            aria-pressed={search.exact === tag}
+            color={search.exact === tag ? 'primary' : 'default'}
+            onClick={() => {
+              const keyword = search.exact === tag ? '' : tag
+              update({ keyword, exact: keyword })
+            }}
+          />
         ))}
-      </Grid>
+      </Stack>
+      <Stack direction={{ xs: 'column', md: 'row' }} spacing={3}>
+        <Stack spacing={2} className="filters">
+          {(Object.keys(filters) as (keyof typeof filters)[]).map((group) => (
+            <Stack key={group} spacing={1}>
+              <Typography color="primary">{t(labels[group])}</Typography>
+              <Stack sx={styles.choices} direction="row">
+                {filters[group].map((key) => (
+                  <Chip
+                    key={key}
+                    label={t(key)}
+                    aria-pressed={search[group] === key}
+                    color={search[group] === key ? 'primary' : 'default'}
+                    onClick={() => toggle(group, key)}
+                  />
+                ))}
+              </Stack>
+            </Stack>
+          ))}
+          <Button onClick={clear}>{t('clear')}</Button>
+        </Stack>
+        <Stack sx={styles.results} spacing={1}>
+          <Typography color="primary" role="status">
+            {t('count', { count: results.length })}
+          </Typography>
+          <div className="result-list">
+            {results.map((card) => (
+              <Button
+                variant="outlined"
+                key={card.id}
+                onClick={() => setSelected(card)}
+              >
+                <span aria-hidden="true">
+                  {symbols[card.group] || card.index}
+                </span>
+                {card.names[language]}
+                <span aria-hidden="true">›</span>
+              </Button>
+            ))}
+          </div>
+          {!results.length && (
+            <Stack sx={styles.empty} spacing={2} className="empty">
+              <Artwork src={artUrl('aurora.webp')} alt="Aurora" />
+              <Typography variant="h2">{t('empty')}</Typography>
+              <Typography>{t('tryAgain')}</Typography>
+              <Button onClick={clear}>{t('all')}</Button>
+            </Stack>
+          )}
+        </Stack>
+      </Stack>
+      {selected && (
+        <ReadingDialog
+          card={selected}
+          results={results}
+          onMove={setSelected}
+          onClose={() => setSelected(undefined)}
+        />
+      )}
     </Stack>
   )
 }
-
 export function StudyCardPage() {
-  const { t, i18n } = useTranslation()
   const { cardId } = useParams()
-  const card = deck.find((entry) => entry.id === cardId)
+  const navigate = useNavigate()
+  const card = deck.find((item) => item.id === cardId)
   if (!card) return <NotFoundPage />
-  const name = card.names[i18n.language as Language]
-
   return (
-    <Grid container spacing={3}>
-      {card.image && (
-        <Grid size={{ xs: 12, sm: 4 }}>
-          <Artwork src={card.image} alt={name} width={640} height={960} />
-        </Grid>
-      )}
-      <Grid size={{ xs: 12, sm: card.image ? 8 : 12 }}>
-        <Stack spacing={2}>
-          <Button component={Link} to="/study">
-            {t('back')}
-          </Button>
-          <Typography component="h1" variant="h2">
-            {name}
-          </Typography>
-          <CardReading card={card} />
-          <Typography color="text.secondary">{t('pending')}</Typography>
-        </Stack>
-      </Grid>
-    </Grid>
+    <>
+      <StudyPage />
+      <ReadingDialog
+        card={card}
+        results={deck}
+        onMove={(next) => navigate('/study/' + next.id, { replace: true })}
+        onClose={() => navigate('/study', { replace: true })}
+      />
+    </>
   )
 }
+
+const styles = {
+  tags: { gap: 1, flexWrap: 'wrap' },
+  choices: { flexWrap: 'wrap', gap: 1 },
+  results: { flex: 1 },
+  empty: { alignItems: 'center' },
+} as const

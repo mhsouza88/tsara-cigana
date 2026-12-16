@@ -17,7 +17,7 @@ describe('language preference', () => {
     await setLanguage('en')
     expect(localStorage.getItem(languageKey)).toBe('en')
     expect(getInitialLanguage()).toBe('en')
-    expect(i18n.t('draw')).toBe('Draw')
+    expect(i18n.t('draw')).toBe('Reading')
   })
 
   it('uses English when storage is blocked', () => {
@@ -29,4 +29,13 @@ describe('language preference', () => {
       }),
     ).toBe('en')
   })
+})
+
+it('credits both fortune tellers and translates the soundtrack title', async () => {
+  await setLanguage('en')
+  expect(i18n.t('creator')).toContain('fortune teller')
+  expect(i18n.t('character')).toContain('fortune teller')
+  expect(i18n.t('musicTitle')).toBe('Luar de Veludo (Velvet Moonlight)')
+  await setLanguage('pt-BR')
+  expect(i18n.t('character')).toContain('cartomante')
 })

@@ -1,4 +1,6 @@
-import { IconButton, Stack, SvgIcon, Tooltip } from '@mui/material'
+import { SvgIcon, Button, Menu, MenuItem, ListItemIcon } from '@mui/material'
+import { useState } from 'react'
+import Translate from '@mui/icons-material/Translate'
 import { useTranslation } from 'react-i18next'
 import { setLanguage } from '@/i18n/i18n'
 import type { Language } from '@/i18n/i18n'
@@ -46,23 +48,38 @@ const languageOptions = [
 }[]
 
 export function LanguageButtons() {
-  const { i18n } = useTranslation()
-
+  const { t, i18n } = useTranslation()
+  const [anchor, setAnchor] = useState<HTMLElement | null>(null)
   return (
-    <Stack direction="row" component="span">
-      {languageOptions.map(({ language, label, Flag }) => (
-        <Tooltip key={language} title={label}>
-          <IconButton
-            aria-label={label}
-            aria-pressed={i18n.language === language}
-            className="language-button"
+    <>
+      <Button
+        className="language-button"
+        aria-haspopup="menu"
+        aria-label={t('language')}
+        aria-expanded={!!anchor}
+        onClick={(e) => setAnchor(e.currentTarget)}
+      >
+        <Translate />
+        <span>{i18n.language.toUpperCase()}</span>
+      </Button>
+      <Menu anchorEl={anchor} open={!!anchor} onClose={() => setAnchor(null)}>
+        {languageOptions.map(({ language, label, Flag }) => (
+          <MenuItem
+            key={language}
             lang={language}
-            onClick={() => void setLanguage(language)}
+            selected={i18n.language === language}
+            onClick={() => {
+              void setLanguage(language)
+              setAnchor(null)
+            }}
           >
-            <Flag />
-          </IconButton>
-        </Tooltip>
-      ))}
-    </Stack>
+            <ListItemIcon>
+              <Flag />
+            </ListItemIcon>
+            {label} ({language.toUpperCase()})
+          </MenuItem>
+        ))}
+      </Menu>
+    </>
   )
 }

@@ -1,12 +1,14 @@
-import { Box, Container, Stack, Typography } from '@mui/material'
+import { Container, Stack } from '@mui/material'
 import { Outlet } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { BrandLogo } from '@/components/brand-logo/BrandLogo'
+import { SiteFooter } from '@/components/site-footer/SiteFooter'
+import { useEffects } from '@/components/effects/Effects'
 import { SiteHeader } from '@/components/site-header/SiteHeader'
 import '@/components/site-layout/site-layout.scss'
 
 export function SiteLayout() {
   const { t } = useTranslation()
+  const effects = useEffects()
 
   return (
     <Stack className="site-shell">
@@ -28,22 +30,9 @@ export function SiteLayout() {
         maxWidth="lg"
         className="site-content"
       >
-        <Outlet />
+        <Outlet context={effects.onShuffle} />
       </Container>
-      <Box component="footer" className="site-footer">
-        <Container maxWidth="lg">
-          <Stack
-            spacing={1}
-            direction={{ xs: 'column', sm: 'row' }}
-            className="site-footer-content"
-          >
-            <BrandLogo placement="footer" />
-            <Typography variant="body2" color="text.secondary">
-              {t('footer')} · @mhsouza88
-            </Typography>
-          </Stack>
-        </Container>
-      </Box>
+      <SiteFooter effects={effects} />
     </Stack>
   )
 }

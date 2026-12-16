@@ -1,92 +1,196 @@
-import { Button, Divider, Grid, Paper, Stack, Typography } from '@mui/material'
-import ShuffleOutlined from '@mui/icons-material/ShuffleOutlined'
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router'
+import {
+  Button,
+  Stack,
+  Typography,
+  ToggleButtonGroup,
+  ToggleButton,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  useMediaQuery,
+} from '@mui/material'
+import Shuffle from '@mui/icons-material/Shuffle'
+import AutoAwesome from '@mui/icons-material/AutoAwesome'
+import { useState, useEffect, useRef } from 'react'
+import { useOutletContext } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { OracleScene } from '@/components/oracle-scene/OracleScene'
 import { CardTray } from '@/components/card-tray/CardTray'
-import { CardReading } from '@/components/card-reading/CardReading'
-import { drawCards } from '@/data/deck'
-import type { Card } from '@/data/deck'
+import { ReadingDialog } from '@/components/reading-dialog/ReadingDialog'
+import { Artwork } from '@/components/artwork/Artwork'
+import { artUrl, drawCards, type Card } from '@/data/deck'
+import { dailyCard } from '@/pages/draw/daily'
 import '@/pages/draw/draw-page.scss'
-import type { Language } from '@/i18n/i18n'
 
-export function DrawPage() {
-  const { t, i18n } = useTranslation()
-  const [deal, setDeal] = useState(() => ({ cards: drawCards(), round: 0 }))
-  const [readyRound, setReadyRound] = useState(-1)
-  const [selected, setSelected] = useState<Card>()
-  const heading = useRef<HTMLHeadingElement>(null)
-  const shuffling = readyRound !== deal.round
-  const language = i18n.language as Language
-  const onReady = useCallback((round: number) => setReadyRound(round), [])
-
-  useEffect(() => {
-    if (selected) heading.current?.focus()
-  }, [selected])
-
-  function shuffleAgain() {
-    if (shuffling) return
-    setSelected(undefined)
-    setDeal((previous) => ({ cards: drawCards(), round: previous.round + 1 }))
-  }
-
+function deal() {
+  return { cards: drawCards(), selected: [] as Card[] }
+}
+function Guide() {
+  const { t } = useTranslation()
+  const [open, setOpen] = useState(false)
+  const close = () => setOpen(false)
   return (
-    <Grid container spacing={{ xs: 2, md: 4 }}>
-      <Grid size={{ xs: 12, md: 7 }}>
-        <OracleScene />
-      </Grid>
-      <Grid size={{ xs: 12, md: 5 }}>
-        <Paper variant="outlined" component="section">
-          <Stack spacing={2} className="draw-panel">
-            <Typography component="h1" variant="h2">
-              {t('title')}
-            </Typography>
-            <Typography role="status" color="text.secondary">
-              {selected
-                ? t('chosen', { name: selected.names[language] })
-                : t(shuffling ? 'shuffling' : 'choose')}
-            </Typography>
-            <CardTray
-              cards={deal.cards}
-              round={deal.round}
-              shuffling={shuffling}
-              selected={selected}
-              onReady={onReady}
-              onSelect={setSelected}
-            />
-            <Button
-              variant="outlined"
-              startIcon={<ShuffleOutlined />}
-              onClick={shuffleAgain}
-              aria-disabled={shuffling}
-            >
-              {t('shuffle')}
-            </Button>
-            {selected && (
-              <>
-                <Divider />
-                <Typography
-                  ref={heading}
-                  tabIndex={-1}
-                  component="h2"
-                  variant="h3"
-                >
-                  {selected.names[language]}
-                </Typography>
-                <CardReading card={selected} />
-                <Button
-                  variant="contained"
-                  component={Link}
-                  to={`/study/${selected.id}`}
-                >
-                  {t('studyCard')}
-                </Button>
-              </>
-            )}
-          </Stack>
-        </Paper>
-      </Grid>
-    </Grid>
+    <>
+      <Button onClick={() => setOpen(true)}>{t('guide')}</Button>
+      <Dialog open={open} onClose={close} aria-labelledby="guide-title">
+        <DialogTitle id="guide-title">{t('priority')}</DialogTitle>
+        <DialogContent>
+          {t('instructions')}
+          <ol>
+            {Array.from({ length: 5 }, (_, index) => (
+              <li key={index}>{t('positions.' + index)}</li>
+            ))}
+          </ol>
+          <Typography variant="caption">
+            {t('book')} · {t('spreadPage')}
+          </Typography>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={close}>{t('close')}</Button>
+        </DialogActions>
+      </Dialog>
+    </>
   )
 }
+export function DrawPage() {
+  const { t, i18n } = useTranslation()
+  const sound = useOutletContext<() => void>()
+  const [mode, setMode] = useState<'free' | 'priority'>('free')
+  const [hands, setHands] = useState(() => ({ free: deal(), priority: deal() }))
+  const [round, setRound] = useState(0)
+  const [ready, setReady] = useState(-1)
+  const [loading, setLoading] = useState(true)
+  const [reading, setReading] = useState<{ card: Card; day?: Date }>()
+  const [turning, setTurning] = useState(false)
+  const timer = useRef<number>(0)
+  const reduced = useMediaQuery('(prefers-reduced-motion: reduce)')
+  const priority = mode === 'priority'
+  const hand = hands[mode]
+  const busy = ready !== round || turning
+  useEffect(() => {
+    const timeout = window.setTimeout(() => setLoading(false), 4000)
+    return () => {
+      clearTimeout(timeout)
+      clearTimeout(timer.current)
+    }
+  }, [])
+  function select(card: Card) {
+    if (busy) return
+    if (hand.selected.includes(card)) return setReading({ card })
+    setHands({
+      ...hands,
+      [mode]: { ...hand, selected: [...hand.selected, card] },
+    })
+    if (reduced) return setReading({ card })
+    setTurning(true)
+    timer.current = window.setTimeout(() => {
+      setReading({ card })
+      setTurning(false)
+    }, 410)
+  }
+  function shuffle() {
+    sound()
+    setHands({ ...hands, [mode]: deal() })
+    setRound(round + 1)
+  }
+  function today() {
+    const day = new Date()
+    setReading({ day, card: dailyCard(day) })
+  }
+  function position() {
+    if (!reading) return
+    if (reading.day)
+      return t('today') + ' · ' + reading.day.toLocaleDateString(i18n.language)
+    if (priority) return t('positions.' + hand.cards.indexOf(reading.card))
+  }
+  return (
+    <Stack
+      sx={styles.layout}
+      direction={{ xs: 'column', md: 'row' }}
+      className="draw"
+    >
+      <Stack
+        sx={styles.scene}
+        className={priority ? 'compact-scene' : undefined}
+      >
+        <OracleScene onReady={() => setLoading(false)} />
+      </Stack>
+      <Stack sx={styles.panel} spacing={2} className="draw-panel">
+        <ToggleButtonGroup
+          exclusive
+          size="small"
+          color="primary"
+          value={mode}
+          onChange={(_, value) => {
+            if (value) setMode(value)
+          }}
+          disabled={busy}
+          aria-label={t('method')}
+        >
+          <ToggleButton value="free">{t('free')}</ToggleButton>
+          <ToggleButton value="priority">{t('priority')}</ToggleButton>
+        </ToggleButtonGroup>
+        <Typography variant="h1">{t(priority ? 'five' : 'choose')}</Typography>
+        {priority ? (
+          <Guide />
+        ) : (
+          <Typography color="text.secondary">{t('hint')}</Typography>
+        )}
+        {loading ? (
+          <Stack
+            sx={styles.loader}
+            role="status"
+            spacing={1}
+            className="loading-card"
+          >
+            <Artwork alt="" src={artUrl('card-back.webp')} />
+            {t('loading')}
+          </Stack>
+        ) : (
+          <CardTray
+            {...hand}
+            priority={priority}
+            shuffling={ready !== round}
+            round={round}
+            onReady={setReady}
+            onSelect={select}
+          />
+        )}
+        <Stack sx={styles.actions} direction="row">
+          <Button
+            variant="contained"
+            startIcon={<Shuffle />}
+            disabled={busy}
+            onClick={shuffle}
+          >
+            {t('shuffle')}
+          </Button>
+          <Button
+            variant="outlined"
+            startIcon={<AutoAwesome />}
+            disabled={busy}
+            onClick={today}
+          >
+            {t('today')}
+          </Button>
+        </Stack>
+      </Stack>
+      {reading && (
+        <ReadingDialog
+          card={reading.card}
+          position={position()}
+          onClose={() => setReading(undefined)}
+        />
+      )}
+    </Stack>
+  )
+}
+
+const styles = {
+  layout: { alignItems: 'center', gap: { xs: 2, md: 5 } },
+  scene: { flex: 1.1, width: '100%', maxWidth: { xs: 540, md: 'none' } },
+  panel: { flex: 1, alignItems: 'center', width: '100%' },
+  loader: { alignItems: 'center' },
+  actions: { flexWrap: 'wrap', justifyContent: 'center', gap: 1 },
+} as const

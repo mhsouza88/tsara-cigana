@@ -14,7 +14,7 @@ npm ci
 npm run dev
 ```
 
-Open the URL printed by Vite. Draw one of five cards, open its study entry, or choose **Shuffle again** to start a new reading.
+Open the URL printed by Vite. Draw one of five cards, open its study entry, or choose **Shuffle** to start a new reading.
 
 ## Verify
 
@@ -27,4 +27,8 @@ npm run build
 
 The site is statically deployable. Client routes use hash navigation for GitHub Pages. The catalog is local, and the artwork is served from optimized files. The HTTP client is reserved for future remote data, with Axios restricted to `src/services/api.ts`.
 
-This prototype includes the complete catalog, a short English reading per card, and draft Portuguese readings. All 78 cards include their approved illustrations as optimized WebP assets. Expanded study notes and English topic readings are planned for a later content pass.
+All 78 cards have local WebP illustrations and bilingual readings with keywords, love, career and finances. Use **My priorities** for a five-position spread or **Study** to combine a name or keyword with suit and court filters. Page references follow the Portuguese PDF of Sarah Bartlett’s *The Tarot Bible*.
+
+Music starts muted. Enable **Luar de Veludo (Velvet Moonlight)** under **Effects**. The daily card and preferences stay in your browser. Right-click and drag restrictions discourage casual copying but cannot prevent downloads.
+
+[Open Tsara Rosa dos Ventos](https://mhsouza88.github.io/tsara-cigana/)

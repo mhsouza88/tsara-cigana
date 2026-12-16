@@ -1,3 +1,28 @@
-.draw-panel {
-  padding: calc(var(--mui-spacing) * 2);
+.draw {
+  text-align: center;
+  > * {
+    min-width: 0;
+  }
+}
+.draw-panel .MuiToggleButton-root {
+  padding-inline: calc(2 * var(--mui-spacing));
+  min-height: 44px;
+}
+.loading-card img {
+  width: 54px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .loading-card img {
+    animation: spin-card 1s linear infinite;
+  }
+  @keyframes spin-card {
+    to {
+      transform: rotateY(360deg);
+    }
+  }
+}
+@media (max-width: 800px) {
+  .draw .compact-scene {
+    max-width: 350px;
+  }
 }

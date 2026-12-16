@@ -5,9 +5,11 @@ export async function animateShuffle(tray: HTMLElement) {
 
   const animations = cards.map((card, index) => {
     const center = tray.clientWidth / 2 - card.offsetLeft - card.offsetWidth / 2
+    const height =
+      tray.clientHeight / 2 - card.offsetTop - card.offsetHeight / 2
     const side = index % 2 === 0 ? -1 : 1
     const position = (x: number, y: number, rotation = 0) =>
-      `translate(${x}px, ${y}px) rotate(${rotation}deg)`
+      `translate(${x}px, ${y + height}px) rotate(${rotation}deg)`
     return card.animate(
       [
         { offset: 0, transform: position(center + index * 1.4, -index * 1.1) },
@@ -23,7 +25,7 @@ export async function animateShuffle(tray: HTMLElement) {
           offset: 0.49 + index * 0.045,
           transform: position(center + index * 1.4, -index * 1.1),
         },
-        { offset: 1, transform: position(0, 0) },
+        { offset: 1, transform: getComputedStyle(card).transform },
       ],
       { duration: 950, easing: 'ease-in-out' },
     )
